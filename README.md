@@ -26,6 +26,8 @@ Portafolio-web-personal/
 ├── index.html
 ├── README.md
 └── assets/
+    ├── cv/
+    │   └── Andres-Felipe-Ibarra-CV.pdf
     ├── css/
     │   └── style.css
     ├── js/
