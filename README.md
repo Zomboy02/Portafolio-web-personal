@@ -11,7 +11,7 @@ Portafolio de **Felipe Ibarra**, Ingeniero de Sistemas. Presenta mi experiencia 
 - Chat interactivo con respuestas preparadas sobre mi trabajo (no usa IA en vivo).
 - Onda de voz animada que reacciona al mouse y al chat.
 - Diagrama de una implementación: canales, agente de IA y CRM.
-- Formulario de recomendaciones con validación y mensaje de confirmación. Los mensajes no se guardan: desaparecen al recargar.
+- Certificaciones con logo y enlace de verificación.
 - Diseño adaptable a computador y celular.
 - Navegación por teclado y soporte para movimiento reducido.
 
@@ -51,6 +51,7 @@ Portafolio-web-personal/
 
 - Basado en un laboratorio de IBM Skills Network, adaptado a mi perfil con apoyo de IA.
 - Logos de tecnologías: [Devicon](https://devicon.dev/).
+- Logos de IBM, AWS y Platzi: [Simple Icons](https://simpleicons.org/).
 - Iconos de correo y teléfono: [Icons8](https://icons8.com/).
 - Tipografías: Gabarito e Instrument Sans, de Google Fonts.
 

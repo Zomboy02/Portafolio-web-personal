@@ -365,23 +365,6 @@
         <!-- Agrega aquí cada recomendación real: <div class="recommendation"><span>&#8220;</span> Texto&nbsp;<span>&#8221;</span><cite>Nombre, cargo</cite></div> -->
         <div class="all_recommendations" id="all_recommendations"></div>
       </section>
-
-      <!-- Recommendation Form -->
-      <section id="contact">
-        <div class="flex_center">
-          <fieldset>
-            <legend class="introduction">Deja una recomendación</legend>
-            <label for="recommender_name">Nombre (opcional)</label>
-            <input type="text" id="recommender_name" autocomplete="name"/>
-            <label for="new_recommendation">Mensaje</label>
-            <textarea id="new_recommendation" rows="6"></textarea>
-            <p class="form_error" id="form_error" role="alert"></p>
-            <div class="flex_center">
-              <button id="recommend_btn" type="button" onclick="addRecommendation()">Enviar</button>
-            </div>
-          </fieldset>
-        </div>
-      </section>
     </main>
 
     <footer>
@@ -399,12 +382,6 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </a>
-    </div>
-
-    <div class="popup" id="popup" role="dialog" aria-labelledby="popup_text">
-      <img src="assets/img/icons/check.svg" alt=""/>
-      <h3 id="popup_text">¡Gracias por dejar tu recomendación!</h3>
-      <button type="button" onclick="showPopup(false)">Aceptar</button>
     </div>
   </body>
 </html>
