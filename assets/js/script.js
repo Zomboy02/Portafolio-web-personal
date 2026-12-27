@@ -138,7 +138,7 @@ function drawWave(time) {
   }
   pen.setTransform(scale, 0, 0, scale, 0, 0);
   pen.clearRect(0, 0, width, height);
-  pen.fillStyle = "#fcfaff";
+  pen.fillStyle = "#f9fbff";
 
   const step = 14;
   const t = time / 1000;
