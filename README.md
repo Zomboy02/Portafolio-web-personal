@@ -52,6 +52,7 @@ Portafolio-web-personal/
 - Basado en un laboratorio de IBM Skills Network, adaptado a mi perfil con apoyo de IA.
 - Logos de tecnologías: [Devicon](https://devicon.dev/).
 - Logos de IBM, AWS y Platzi: [Simple Icons](https://simpleicons.org/).
+- Logos de UNIMINUTO y SENA: [Wikimedia Commons](https://commons.wikimedia.org/).
 - Iconos de correo y teléfono: [Icons8](https://icons8.com/).
 - Tipografías: Gabarito e Instrument Sans, de Google Fonts.
 
