@@ -626,8 +626,7 @@ h3 {
 
 #education {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px clamp(32px, 6vw, 88px);
+  gap: 64px;
   background-color: var(--ink);
 }
 
@@ -646,9 +645,19 @@ h3 {
   color: #bccde4;
 }
 
+#education a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+#education a:hover {
+  color: white;
+}
+
 .studies {
   display: grid;
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 28px clamp(24px, 4vw, 56px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -905,7 +914,6 @@ footer a {
   .main_skills,
   .projects-container,
   .project_main,
-  #education,
   .all_recommendations {
     grid-template-columns: minmax(0, 1fr);
   }
