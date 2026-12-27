@@ -1,49 +1,3 @@
-function addRecommendation() {
-  // Get the message of the new recommendation
-  let recommendation = document.getElementById("new_recommendation");
-  let recommender = document.getElementById("recommender_name");
-  let error = document.getElementById("form_error");
-  // If the user has left a recommendation, display a pop-up
-  if (recommendation.value != null && recommendation.value.trim() != "") {
-    error.textContent = "";
-    showPopup(true);
-
-    // Create a new 'recommendation' element and set it's value to the user's message
-    var element = document.createElement("div");
-    element.setAttribute("class","recommendation");
-    element.innerHTML = "<span>&#8220;</span><q></q><span>&#8221;</span>";
-    // El mensaje se agrega como texto, para que nadie pueda insertar código en la página
-    element.querySelector("q").replaceWith(" " + recommendation.value.trim() + "\u00a0");
-    if (recommender.value.trim() != "") {
-      var author = document.createElement("cite");
-      author.textContent = recommender.value.trim();
-      element.appendChild(author);
-    }
-    // Add this element to the end of the list of recommendations
-    document.getElementById("all_recommendations").appendChild(element);
-
-    // Reset the value of the textarea
-    recommendation.value = "";
-    recommender.value = "";
-  } else {
-    error.textContent = "Escribe un mensaje antes de enviar.";
-    recommendation.focus();
-  }
-}
-
-function showPopup(bool) {
-  if (bool) {
-    document.getElementById('popup').style.visibility = 'visible'
-    document.querySelector('#popup button').focus()
-  } else {
-    document.getElementById('popup').style.visibility = 'hidden'
-  }
-}
-
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") showPopup(false);
-});
-
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Botón de inicio: el menú queda fijo arriba, así que se sube al comienzo de la página */
@@ -65,20 +19,27 @@ menuLinks.forEach(function (link) {
   link.dataset.text = link.textContent;
 });
 
-const sectionObserver = new IntersectionObserver(function (entries) {
-  entries.forEach(function (entry) {
-    const link = document.querySelector('.topmenu[href="#' + entry.target.id + '"]');
-    if (entry.isIntersecting) {
+const menuSections = Array.from(menuLinks, function (link) {
+  return document.querySelector(link.getAttribute("href"));
+});
+
+/* La última sección es corta y puede no llegar arriba: se marca al tocar el final de la página */
+function markSection() {
+  const line = window.innerHeight * 0.3;
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  menuLinks.forEach(function (link, index) {
+    const box = menuSections[index].getBoundingClientRect();
+    const current = atEnd ? index === menuLinks.length - 1 : box.top <= line && box.bottom > line;
+    if (current) {
       link.setAttribute("aria-current", "true");
     } else {
       link.removeAttribute("aria-current");
     }
   });
-}, { rootMargin: "-30% 0px -69% 0px" });
-
-menuLinks.forEach(function (link) {
-  sectionObserver.observe(document.querySelector(link.getAttribute("href")));
-});
+}
+window.addEventListener("scroll", markSection, { passive: true });
+window.addEventListener("resize", markSection);
+markSection();
 
 /* Chat: edita aquí las respuestas */
 const answers = {

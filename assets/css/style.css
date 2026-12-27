@@ -35,8 +35,6 @@ section {
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
 .chat_log:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -134,7 +132,7 @@ nav {
 
 /* Titles */
 
-h1, h2, h3, h4, h6, .introduction, .footer_title {
+h1, h2, h3, h4, h6, .footer_title {
   font-family: var(--display);
   text-wrap: balance;
 }
@@ -465,12 +463,6 @@ h3 {
   margin: 32px 0 0;
 }
 
-.flex_center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* Projects */
 
 .projects {
@@ -739,16 +731,17 @@ h3 {
 
 /* Recommendations */
 
-#recommendations {
-  padding-bottom: 48px;
-}
-
 #recommendations h2 {
   margin-bottom: 12px;
 }
 
 #recommendations .note {
   margin: 0 0 32px;
+}
+
+#recommendations .note a {
+  color: var(--navy);
+  font-weight: 600;
 }
 
 .all_recommendations {
@@ -780,63 +773,6 @@ h3 {
   color: var(--navy);
   font-style: normal;
   font-weight: 600;
-}
-
-/* Recommendation Form */
-
-#contact {
-  padding-top: 48px;
-}
-
-fieldset {
-  width: 100%;
-  max-width: 680px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.introduction {
-  margin-bottom: 20px;
-  padding: 0;
-  color: var(--ink);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-label {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-input, textarea {
-  display: block;
-  width: 100%;
-  margin: 0 0 20px;
-  padding: 13px 15px;
-  background-color: white;
-  border: 2px solid #7f97b8;
-  border-radius: 10px;
-  color: var(--ink);
-  font: inherit;
-}
-
-textarea {
-  resize: vertical;
-}
-
-.form_error {
-  margin: -8px 0 16px;
-  color: #a3123f;
-  font-weight: 600;
-}
-
-.form_error:empty {
-  display: none;
 }
 
 /* Buttons */
@@ -918,36 +854,6 @@ footer a {
 
 .iconbutton:hover {
   background-color: var(--navy-dark);
-}
-
-/* Form Pop-up */
-
-.popup {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 20;
-  width: min(400px, calc(100vw - 40px));
-  padding: 30px;
-  transform: translate(-50%, -50%);
-  background-color: var(--sky);
-  border-radius: 28px 28px 28px 0;
-  box-shadow: 0 0 0 100vmax rgba(6, 21, 46, 0.45);
-  text-align: center;
-  visibility: hidden;
-}
-
-.popup img {
-  width: 40px;
-}
-
-.popup h3 {
-  margin: 10px 0 24px;
-  font-size: 25px;
-}
-
-.popup button {
-  margin: 0 auto;
 }
 
 /* Pantallas medianas y celulares */
