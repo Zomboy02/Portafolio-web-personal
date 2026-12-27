@@ -15,32 +15,42 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"/>
+    <meta name="theme-color" content="#0b2a66"/>
+    <!-- Aplica el tema guardado antes de pintar la página, para que no parpadee -->
+    <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
     <link rel="stylesheet" href="./assets/css/style.css"/>
     <script src="./assets/js/script.js" defer></script>
   </head>
   <body>
     <!-- Navigation Bar -->
-    <nav aria-label="Principal">
+    <nav aria-label="Principal" data-en-label="Main">
       <div id="home">
         <div class="profile_name">
           Felipe Ibarra
           <div class="contact_row">
             <div class="contact_info">
-              <img src="assets/img/icons/envelope.png" alt="Correo"/>
+              <img src="assets/img/icons/envelope.png" alt="Correo" data-en-alt="Email"/>
               <a href="mailto:afibarra96@gmail.com">afibarra96@gmail.com</a>
             </div>
             <div class="contact_info">
-              <img src="assets/img/icons/phone.png" alt="Teléfono"/>
+              <img src="assets/img/icons/phone.png" alt="Teléfono" data-en-alt="Phone"/>
               <a href="tel:+573106499446">+57 310 649 9446</a>
             </div>
           </div>
         </div>
         <div class="topdiv">
-          <a class="topmenu" href="#about-me">Sobre mí</a>
-          <a class="topmenu" href="#skills">Habilidades</a>
-          <a class="topmenu" href="#projects">Proyectos</a>
-          <a class="topmenu" href="#experience">Experiencia</a>
-          <a class="topmenu" href="#recommendations">Recomendaciones</a>
+          <a class="topmenu" href="#about-me" data-en="About me">Sobre mí</a>
+          <a class="topmenu" href="#skills" data-en="Skills">Habilidades</a>
+          <a class="topmenu" href="#projects" data-en="Projects">Proyectos</a>
+          <a class="topmenu" href="#experience" data-en="Experience">Experiencia</a>
+          <a class="topmenu" href="#recommendations" data-en="Recommendations">Recomendaciones</a>
+        </div>
+        <div class="switches">
+          <button class="switch" id="lang_switch" type="button" lang="en" aria-label="View this page in English">EN</button>
+          <button class="switch" id="theme_switch" type="button" aria-label="Modo oscuro" aria-pressed="false" data-en-label="Dark mode">
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+          </button>
         </div>
       </div>
     </nav>
@@ -49,34 +59,28 @@
       <!-- About Me -->
       <section id="about-me" class="container">
         <div class="photo">
-          <img src="assets/img/profile.jpg" class="profile_image" alt="Ilustración de Felipe Ibarra" onerror="this.parentNode.classList.add('no_photo')"/>
+          <img src="assets/img/profile.jpg" class="profile_image" alt="Ilustración de Felipe Ibarra" data-en-alt="Illustration of Felipe Ibarra" onerror="this.parentNode.classList.add('no_photo')"/>
         </div>
 
         <div class="about_text">
           <h1>
-            ¡Hola, soy Felipe Ibarra! <img src="assets/img/waving-hand.png" width="60" alt=""/>
+            <span data-en="Hi, I'm Felipe&nbsp;Ibarra!">¡Hola, soy Felipe Ibarra!</span> <img src="assets/img/waving-hand.png" width="60" alt=""/>
           </h1>
-          <p>
-            Soy Ingeniero de Sistemas e implemento soluciones de IA conversacional, agentes de voz, CRM y automatización comercial.
-            En Growtek AI he llevado la plataforma a más de 50 clientes, desde el diagnóstico del negocio hasta la salida a producción.
-          </p>
-          <p>
-            Antes trabajé casi 5 años en soporte técnico avanzado y gestión de incidentes en el sector BPO.
-            Hoy curso la Especialización en Inteligencia Artificial en UNIMINUTO.
-          </p>
+          <p data-en="I'm a Systems Engineer who implements conversational AI, voice agents, CRM and sales automation. At Growtek AI I have rolled out the platform to more than 50 clients, from business assessment to go-live.">Soy Ingeniero de Sistemas e implemento soluciones de IA conversacional, agentes de voz, CRM y automatización comercial. En Growtek AI he llevado la plataforma a más de 50 clientes, desde el diagnóstico del negocio hasta la salida a producción.</p>
+          <p data-en="Before that, I spent almost 5 years in advanced technical support and incident management in the BPO industry. I'm currently completing a postgraduate specialization in Artificial Intelligence at UNIMINUTO.">Antes trabajé casi 5 años en soporte técnico avanzado y gestión de incidentes en el sector BPO. Hoy curso la Especialización en Inteligencia Artificial en UNIMINUTO.</p>
           <div class="actions">
-            <a class="action action_main" href="mailto:afibarra96@gmail.com">Escríbeme un correo</a>
-            <a class="action" href="./assets/cv/Andres-Felipe-Ibarra-CV.pdf" download>Descargar CV (PDF)</a>
-            <a class="action" href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">Ver mi LinkedIn</a>
+            <a class="action action_main" href="mailto:afibarra96@gmail.com" data-en="Email me">Escríbeme un correo</a>
+            <a class="action" href="./assets/cv/Andres-Felipe-Ibarra-CV.pdf" download data-en="Download CV (PDF, Spanish)">Descargar CV (PDF)</a>
+            <a class="action" href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener" data-en="View my LinkedIn">Ver mi LinkedIn</a>
           </div>
         </div>
 
         <!-- Cifras: actualiza el número de certificaciones cuando agregues una -->
         <ul class="figures">
-          <li><strong>+50</strong> clientes con la plataforma de Growtek AI</li>
-          <li><strong>Casi 5</strong> años en soporte técnico avanzado</li>
-          <li><strong>5</strong> canales conectados a un agente de IA</li>
-          <li><strong>10</strong> certificaciones en IA, software y gestión</li>
+          <li><strong data-en="50+">+50</strong> <span data-en="clients running the Growtek AI platform">clientes con la plataforma de Growtek AI</span></li>
+          <li><strong data-en="Almost 5">Casi 5</strong> <span data-en="years in advanced technical support">años en soporte técnico avanzado</span></li>
+          <li><strong>5</strong> <span data-en="channels connected to one AI agent">canales conectados a un agente de IA</span></li>
+          <li><strong>10</strong> <span data-en="certifications in AI, software and management">certificaciones en IA, software y gestión</span></li>
         </ul>
       </section>
       <canvas id="wave" aria-hidden="true"></canvas>
@@ -84,41 +88,41 @@
       <!-- Chat -->
       <section id="chat">
         <div class="chat_intro">
-          <h2>Pregúntame</h2>
-          <p>Trabajo con agentes que conversan, así que puedes conocerme de la misma forma. Elige una pregunta.</p>
+          <h2 data-en="Ask me">Pregúntame</h2>
+          <p data-en="I build agents that hold conversations, so you can get to know me the same way. Pick a question.">Trabajo con agentes que conversan, así que puedes conocerme de la misma forma. Elige una pregunta.</p>
           <div class="questions" id="questions">
-            <button type="button" data-answer="trabajo">¿A qué te dedicas?</button>
-            <button type="button" data-answer="proceso">¿Cómo es una implementación?</button>
-            <button type="button" data-answer="herramientas">¿Qué plataformas usas?</button>
-            <button type="button" data-answer="estudio">¿Qué estás estudiando?</button>
-            <button type="button" data-answer="contacto">¿Cómo te contacto?</button>
+            <button type="button" data-answer="trabajo" data-en="What do you do?">¿A qué te dedicas?</button>
+            <button type="button" data-answer="proceso" data-en="What does an implementation look like?">¿Cómo es una implementación?</button>
+            <button type="button" data-answer="herramientas" data-en="Which platforms do you use?">¿Qué plataformas usas?</button>
+            <button type="button" data-answer="estudio" data-en="What are you studying?">¿Qué estás estudiando?</button>
+            <button type="button" data-answer="contacto" data-en="How can I contact you?">¿Cómo te contacto?</button>
           </div>
-          <p class="note">Son respuestas preparadas a partir de mi hoja de vida, no una IA en vivo.</p>
+          <p class="note" data-en="These are prepared answers based on my CV, not a live AI.">Son respuestas preparadas a partir de mi hoja de vida, no una IA en vivo.</p>
         </div>
-        <div class="chat_log" id="chat_log" role="log" aria-label="Conversación" tabindex="0">
-          <div class="bubble">Hola, soy Felipe. ¿Qué te gustaría saber de mi trabajo?</div>
+        <div class="chat_log" id="chat_log" role="log" aria-label="Conversación" data-en-label="Conversation" tabindex="0">
+          <div class="bubble" data-en="Hi, I'm Felipe. What would you like to know about my work?">Hola, soy Felipe. ¿Qué te gustaría saber de mi trabajo?</div>
         </div>
       </section>
 
       <!-- Skills -->
       <section id="skills">
-        <h2>Habilidades</h2>
+        <h2 data-en="Skills">Habilidades</h2>
 
         <div class="all_skills main_skills">
           <div class="skill">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H15l-9 7z"/><path d="M40 18a3 3 0 0 1 3 3v20l-8-6H22a3 3 0 0 1-3-3"/></svg>
-            <h6>IA conversacional</h6>
-            <p>Agentes omnicanal con LLM, RAG, NLP e ingeniería de conocimiento.</p>
+            <h6 data-en="Conversational AI">IA conversacional</h6>
+            <p data-en="Omnichannel agents with LLMs, RAG, NLP and knowledge engineering.">Agentes omnicanal con LLM, RAG, NLP e ingeniería de conocimiento.</p>
           </div>
           <div class="skill">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20v8M15 13v22M24 6v36M33 15v18M42 20v8"/></svg>
-            <h6>Agentes de voz</h6>
-            <p>Retell AI y Twilio: números, minutos y trunks SIP.</p>
+            <h6 data-en="Voice agents">Agentes de voz</h6>
+            <p data-en="Retell AI and Twilio: numbers, minutes and SIP trunks.">Retell AI y Twilio: números, minutos y trunks SIP.</p>
           </div>
           <div class="skill">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h38L29 25v15l-10-5V25z"/></svg>
-            <h6>CRM y automatización</h6>
-            <p>Flujos, embudos comerciales, analítica y KPIs operativos.</p>
+            <h6 data-en="CRM and automation">CRM y automatización</h6>
+            <p data-en="Workflows, sales funnels, analytics and operational KPIs.">Flujos, embudos comerciales, analítica y KPIs operativos.</p>
           </div>
         </div>
 
@@ -126,63 +130,63 @@
           <div class="skill">
             <img src="assets/img/icons/html5.svg" alt=""/>
             <h6>HTML5</h6>
-            <p>Desarrollo web</p>
+            <p data-en="Web development">Desarrollo web</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/javascript.svg" alt=""/>
             <h6>JavaScript</h6>
-            <p>Desarrollo web</p>
+            <p data-en="Web development">Desarrollo web</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/react.svg" alt=""/>
             <h6>React.js</h6>
-            <p>Interfaces web</p>
+            <p data-en="Web interfaces">Interfaces web</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/php.svg" alt=""/>
             <h6>PHP</h6>
-            <p>Desarrollo web</p>
+            <p data-en="Web development">Desarrollo web</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/python.svg" alt=""/>
             <h6>Python</h6>
-            <p>Desarrollo y datos</p>
+            <p data-en="Development and data">Desarrollo y datos</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/mysql.svg" alt=""/>
             <h6>MySQL</h6>
-            <p>Bases de datos</p>
+            <p data-en="Databases">Bases de datos</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/postgresql.svg" alt=""/>
             <h6>PostgreSQL</h6>
-            <p>Bases de datos</p>
+            <p data-en="Databases">Bases de datos</p>
           </div>
           <div class="skill">
             <img src="assets/img/icons/git.svg" alt=""/>
             <h6>Git</h6>
-            <p>Control de versiones</p>
+            <p data-en="Version control">Control de versiones</p>
           </div>
         </div>
-        <p class="also">También trabajo con Meta Business Suite, Meta for Developers, WhatsApp Business, OpenAI, Power BI, Excel, Scrum y gestión de incidentes bajo SLA. Hablo español (nativo) e inglés (intermedio, B1).</p>
+        <p class="also" data-en="I also work with Meta Business Suite, Meta for Developers, WhatsApp Business, OpenAI, Power BI, Excel, Scrum and SLA-based incident management. I speak Spanish (native) and English (intermediate, B1).">También trabajo con Meta Business Suite, Meta for Developers, WhatsApp Business, OpenAI, Power BI, Excel, Scrum y gestión de incidentes bajo SLA. Hablo español (nativo) e inglés (intermedio, B1).</p>
       </section>
 
       <!-- Projects -->
       <section class="projects" id="projects">
-        <h2>Proyectos</h2>
+        <h2 data-en="Projects">Proyectos</h2>
 
         <div id="projects-container" class="projects-container">
           <div class="project-card project_main">
             <div>
-              <h3>Plataforma de IA omnicanal para equipos comerciales</h3>
+              <h3 data-en="Omnichannel AI platform for sales teams">Plataforma de IA omnicanal para equipos comerciales</h3>
               <ul>
-                <li>Implementé la plataforma de Growtek AI para más de 50 clientes, de extremo a extremo.</li>
-                <li>Conecté WhatsApp, Web, Instagram y Facebook en una bandeja unificada con un agente de IA.</li>
-                <li>Integré Twilio y Retell AI para el agente de voz, y OpenAI para el agente de atención.</li>
-                <li>Configuré el CRM con analítica y el cotizador inteligente, y definí KPIs para medir resultados.</li>
+                <li data-en="Implemented the Growtek AI platform end to end for more than 50 clients.">Implementé la plataforma de Growtek AI para más de 50 clientes, de extremo a extremo.</li>
+                <li data-en="Connected WhatsApp, Web, Instagram and Facebook in a unified inbox with an AI agent.">Conecté WhatsApp, Web, Instagram y Facebook en una bandeja unificada con un agente de IA.</li>
+                <li data-en="Integrated Twilio and Retell AI for the voice agent, and OpenAI for the customer service agent.">Integré Twilio y Retell AI para el agente de voz, y OpenAI para el agente de atención.</li>
+                <li data-en="Set up the CRM with analytics and the smart quoting tool, and defined KPIs to measure results.">Configuré el CRM con analítica y el cotizador inteligente, y definí KPIs para medir resultados.</li>
               </ul>
             </div>
-            <svg class="flow" viewBox="0 0 440 320" role="img" aria-label="Los canales WhatsApp, Web, Instagram, Facebook y voz llegan al agente de IA, que registra en el CRM con analítica">
+            <svg class="flow" viewBox="0 0 440 320" role="img" aria-label="Los canales WhatsApp, Web, Instagram, Facebook y voz llegan al agente de IA, que registra en el CRM con analítica" data-en-label="WhatsApp, Web, Instagram, Facebook and voice channels reach the AI agent, which records everything in the CRM with analytics">
               <g class="flow_lines">
                 <path d="M118 34C180 34 170 160 214 160"/>
                 <path d="M118 97C170 97 170 160 214 160"/>
@@ -196,32 +200,32 @@
                 <rect x="4" y="77" width="114" height="40" rx="12"/><text x="61" y="103">Web</text>
                 <rect x="4" y="140" width="114" height="40" rx="12"/><text x="61" y="166">Instagram</text>
                 <rect x="4" y="203" width="114" height="40" rx="12"/><text x="61" y="229">Facebook</text>
-                <rect x="4" y="266" width="114" height="40" rx="12"/><text x="61" y="292">Voz</text>
+                <rect x="4" y="266" width="114" height="40" rx="12"/><text x="61" y="292" data-en="Voice">Voz</text>
               </g>
               <g class="flow_agent">
                 <path d="M224 112h68a12 12 0 0 1 12 12v72a12 12 0 0 1-12 12h-48l-20 18v-18a12 12 0 0 1-12-12v-72a12 12 0 0 1 12-12z"/>
-                <text x="258" y="155">Agente</text><text x="258" y="177">de IA</text>
+                <text x="258" y="155" data-en="AI">Agente</text><text x="258" y="177" data-en="agent">de IA</text>
               </g>
               <g class="flow_crm">
                 <rect x="336" y="116" width="100" height="88" rx="12"/>
-                <text x="386" y="150">CRM</text><text x="386" y="172" class="small">con</text><text x="386" y="190" class="small">analítica</text>
+                <text x="386" y="150">CRM</text><text x="386" y="172" class="small" data-en="with">con</text><text x="386" y="190" class="small" data-en="analytics">analítica</text>
               </g>
             </svg>
           </div>
 
           <div class="project-card">
-            <h3>Asistentes virtuales en el sector BPO</h3>
+            <h3 data-en="Virtual assistants in the BPO industry">Asistentes virtuales en el sector BPO</h3>
             <ul>
-              <li>Monografía de grado en la Universidad de Pamplona sobre asistentes virtuales y experiencia de cliente.</li>
-              <li>Analicé arquitecturas RAG y modelos de detección de emociones aplicados a la atención al cliente.</li>
+              <li data-en="Undergraduate thesis at Universidad de Pamplona on virtual assistants and customer experience.">Monografía de grado en la Universidad de Pamplona sobre asistentes virtuales y experiencia de cliente.</li>
+              <li data-en="Analyzed RAG architectures and emotion detection models applied to customer service.">Analicé arquitecturas RAG y modelos de detección de emociones aplicados a la atención al cliente.</li>
             </ul>
           </div>
 
           <div class="project-card">
-            <h3>Portafolio web personal</h3>
+            <h3 data-en="Personal web portfolio">Portafolio web personal</h3>
             <ul>
-              <li>Este sitio, hecho con HTML, CSS y JavaScript, sin librerías.</li>
-              <li>Partió de un laboratorio de IBM Skills Network y lo adapté a mi perfil.</li>
+              <li data-en="This site, built with HTML, CSS and JavaScript, with no libraries.">Este sitio, hecho con HTML, CSS y JavaScript, sin librerías.</li>
+              <li data-en="It started as an IBM Skills Network lab, which I adapted to my profile.">Partió de un laboratorio de IBM Skills Network y lo adapté a mi perfil.</li>
             </ul>
           </div>
         </div>
@@ -229,38 +233,38 @@
 
       <!-- Experience -->
       <section id="experience">
-        <h2>Experiencia</h2>
+        <h2 data-en="Experience">Experiencia</h2>
         <ol class="timeline">
           <li>
-            <p class="dates">Sep 2026 – Actualidad</p>
+            <p class="dates" data-en="Sep 2026 – Present">Sep 2026 – Actualidad</p>
             <div>
-              <h3>Ingeniero de IA&nbsp;– Implementador</h3>
-              <p class="place">Growtek AI, remoto</p>
-              <p>Lidero implementaciones de IA de extremo a extremo. Construyo el contexto de negocio que alimenta a los agentes, configuro el CRM y las automatizaciones, y capacito a los equipos comerciales de cada cliente.</p>
+              <h3 data-en="AI Engineer&nbsp;– Implementation">Ingeniero de IA&nbsp;– Implementador</h3>
+              <p class="place" data-en="Growtek AI, remote">Growtek AI, remoto</p>
+              <p data-en="I lead AI implementations end to end. I build the business context that feeds the agents, set up the CRM and automations, and train each client's sales team.">Lidero implementaciones de IA de extremo a extremo. Construyo el contexto de negocio que alimenta a los agentes, configuro el CRM y las automatizaciones, y capacito a los equipos comerciales de cada cliente.</p>
             </div>
           </li>
           <li>
-            <p class="dates">Jul 2023 – Ago 2026</p>
+            <p class="dates" data-en="Jul 2023 – Aug 2026">Jul 2023 – Ago 2026</p>
             <div>
-              <h3>Creador de Experiencia Senior&nbsp;– Soporte técnico</h3>
-              <p class="place">EMTELCO S.A.S., cuenta CENS (Grupo EPM), remoto</p>
-              <p>Lideré la resolución de escalamientos técnicos avanzados para usuarios residenciales, comerciales e industriales, con cumplimiento de los SLA.</p>
+              <h3 data-en="Senior Experience Creator&nbsp;– Technical Support">Creador de Experiencia Senior&nbsp;– Soporte técnico</h3>
+              <p class="place" data-en="EMTELCO S.A.S., CENS account (Grupo EPM), remote">EMTELCO S.A.S., cuenta CENS (Grupo EPM), remoto</p>
+              <p data-en="Led the resolution of advanced technical escalations for residential, commercial and industrial users, in compliance with SLAs.">Lideré la resolución de escalamientos técnicos avanzados para usuarios residenciales, comerciales e industriales, con cumplimiento de los SLA.</p>
             </div>
           </li>
           <li>
-            <p class="dates">Dic 2021 – Jul 2023</p>
+            <p class="dates" data-en="Dec 2021 – Jul 2023">Dic 2021 – Jul 2023</p>
             <div>
-              <h3>Agente CENS&nbsp;– Soporte técnico y administrativo</h3>
-              <p class="place">Millenium BPO, cuenta CENS (Grupo EPM), Cúcuta</p>
-              <p>Resolví solicitudes sobre el suministro eléctrico, documenté incidentes con trazabilidad completa y lideré la capacitación de nuevos integrantes.</p>
+              <h3 data-en="CENS Agent&nbsp;– Technical and Administrative Support">Agente CENS&nbsp;– Soporte técnico y administrativo</h3>
+              <p class="place" data-en="Millenium BPO, CENS account (Grupo EPM), Cúcuta">Millenium BPO, cuenta CENS (Grupo EPM), Cúcuta</p>
+              <p data-en="Resolved requests about the electricity supply, documented incidents with full traceability and led the training of new team members.">Resolví solicitudes sobre el suministro eléctrico, documenté incidentes con trazabilidad completa y lideré la capacitación de nuevos integrantes.</p>
             </div>
           </li>
           <li>
-            <p class="dates">Jun 2016 – Dic 2016</p>
+            <p class="dates" data-en="Jun 2016 – Dec 2016">Jun 2016 – Dic 2016</p>
             <div>
-              <h3>Practicante HSE</h3>
+              <h3 data-en="HSE Intern">Practicante HSE</h3>
               <p class="place">Diana Corporación S.A.S., Yopal</p>
-              <p>Apoyé procedimientos de seguridad ocupacional, auditorías, capacitaciones y la implementación del SG-SST.</p>
+              <p data-en="Supported occupational safety procedures, audits, training and the rollout of the occupational health and safety management system.">Apoyé procedimientos de seguridad ocupacional, auditorías, capacitaciones y la implementación del SG-SST.</p>
             </div>
           </li>
         </ol>
@@ -269,41 +273,41 @@
       <!-- Education -->
       <section id="education">
         <div>
-          <h2>Educación</h2>
+          <h2 data-en="Education">Educación</h2>
           <ul class="certs">
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/uniminuto.svg" alt="" loading="lazy"/></span>
               <div>
-                <h3>Especialización en Inteligencia Artificial</h3>
-                <p>UNIMINUTO, en curso hasta junio de 2027</p>
+                <h3 data-en="Postgraduate Specialization in Artificial Intelligence">Especialización en Inteligencia Artificial</h3>
+                <p data-en="UNIMINUTO, in progress until June 2027">UNIMINUTO, en curso hasta junio de 2027</p>
               </div>
             </li>
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/unipamplona.png" alt="" loading="lazy"/></span>
               <div>
-                <h3>Ingeniería de Sistemas</h3>
-                <p>Universidad de Pamplona, 2019&nbsp;–&nbsp;2026. Tarjeta profesional COPNIA vigente</p>
+                <h3 data-en="Systems Engineering">Ingeniería de Sistemas</h3>
+                <p data-en="Universidad de Pamplona, 2019&nbsp;–&nbsp;2026. Active COPNIA professional license">Universidad de Pamplona, 2019&nbsp;–&nbsp;2026. Tarjeta profesional COPNIA vigente</p>
               </div>
             </li>
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/sena.svg" alt="" loading="lazy"/></span>
               <div>
-                <h3>Técnico en Seguridad Ocupacional</h3>
+                <h3 data-en="Occupational Safety Technician">Técnico en Seguridad Ocupacional</h3>
                 <p>SENA</p>
               </div>
             </li>
           </ul>
         </div>
         <div>
-          <h2>Certificaciones</h2>
-          <h3 class="cert_group">Inteligencia artificial</h3>
+          <h2 data-en="Certifications">Certificaciones</h2>
+          <h3 class="cert_group" data-en="Artificial intelligence">Inteligencia artificial</h3>
           <ul class="certs cert_ai">
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
               <div>
                 <h4>AI Foundations: How Artificial Intelligence Works</h4>
                 <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/IA57W61MLOFA" target="_blank" rel="noopener" aria-label="Ver certificado: AI Foundations: How Artificial Intelligence Works">Ver certificado</a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/IA57W61MLOFA" target="_blank" rel="noopener" aria-label="Ver certificado: AI Foundations: How Artificial Intelligence Works" data-en-label="View certificate: AI Foundations: How Artificial Intelligence Works" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
             <li>
@@ -311,7 +315,7 @@
               <div>
                 <h4>Generative AI Essentials: From Fundamentals to Real-World Applications</h4>
                 <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/JTO0TB6ULDQV" target="_blank" rel="noopener" aria-label="Ver certificado: Generative AI Essentials: From Fundamentals to Real-World Applications">Ver certificado</a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/JTO0TB6ULDQV" target="_blank" rel="noopener" aria-label="Ver certificado: Generative AI Essentials: From Fundamentals to Real-World Applications" data-en-label="View certificate: Generative AI Essentials: From Fundamentals to Real-World Applications" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
             <li>
@@ -319,7 +323,7 @@
               <div>
                 <h4>Prompt Engineering for Generative AI: Build Better AI Prompts</h4>
                 <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/XXYN22GEDJU5" target="_blank" rel="noopener" aria-label="Ver certificado: Prompt Engineering for Generative AI: Build Better AI Prompts">Ver certificado</a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/XXYN22GEDJU5" target="_blank" rel="noopener" aria-label="Ver certificado: Prompt Engineering for Generative AI: Build Better AI Prompts" data-en-label="View certificate: Prompt Engineering for Generative AI: Build Better AI Prompts" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
             <li>
@@ -327,18 +331,18 @@
               <div>
                 <h4>Introduction to Generative AI</h4>
                 <p>AWS Educate, 2025</p>
-                <a href="https://www.credly.com/badges/f1b91527-2f84-4cbb-8485-851e0ef3fa38" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to Generative AI">Ver certificado</a>
+                <a href="https://www.credly.com/badges/f1b91527-2f84-4cbb-8485-851e0ef3fa38" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to Generative AI" data-en-label="View certificate: Introduction to Generative AI" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
           </ul>
-          <h3 class="cert_group">Desarrollo de software</h3>
+          <h3 class="cert_group" data-en="Software development">Desarrollo de software</h3>
           <ul class="certs">
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
               <div>
                 <h4>Introduction to Software Engineering</h4>
                 <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/SILOYLI3ZV47" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to Software Engineering">Ver certificado</a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/SILOYLI3ZV47" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to Software Engineering" data-en-label="View certificate: Introduction to Software Engineering" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
             <li>
@@ -346,25 +350,25 @@
               <div>
                 <h4>Introduction to HTML, CSS, &amp; JavaScript</h4>
                 <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/UUJC7Q5L7DW2" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to HTML, CSS, &amp; JavaScript">Ver certificado</a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/UUJC7Q5L7DW2" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to HTML, CSS, &amp; JavaScript" data-en-label="View certificate: Introduction to HTML, CSS, &amp; JavaScript" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/platzi.svg" alt="" loading="lazy"/></span>
               <div>
-                <h4>Fundamentos de Ingeniería de Software</h4>
+                <h4 data-en="Software Engineering Fundamentals">Fundamentos de Ingeniería de Software</h4>
                 <p>Platzi, 2026</p>
-                <a href="https://platzi.com/p/afibarra96/curso/11997-ingenieria/diploma/detalle/" target="_blank" rel="noopener" aria-label="Ver certificado: Fundamentos de Ingeniería de Software">Ver certificado</a>
+                <a href="https://platzi.com/p/afibarra96/curso/11997-ingenieria/diploma/detalle/" target="_blank" rel="noopener" aria-label="Ver certificado: Fundamentos de Ingeniería de Software" data-en-label="View certificate: Software Engineering Fundamentals" data-en="View certificate">Ver certificado</a>
               </div>
             </li>
           </ul>
-          <h3 class="cert_group">Gestión y competencias digitales</h3>
+          <h3 class="cert_group" data-en="Management and digital skills">Gestión y competencias digitales</h3>
           <ul class="certs">
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/unipamplona.png" alt="" loading="lazy"/></span>
               <div>
-                <h4>Gestión de Proyectos Ágiles y Tecnologías Emergentes</h4>
-                <p>Diplomado, Universidad de Pamplona, 2025</p>
+                <h4 data-en="Agile Project Management and Emerging Technologies">Gestión de Proyectos Ágiles y Tecnologías Emergentes</h4>
+                <p data-en="Diploma course, Universidad de Pamplona, 2025">Diplomado, Universidad de Pamplona, 2025</p>
               </div>
             </li>
             <li>
@@ -377,8 +381,8 @@
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/cun.svg" alt="" loading="lazy"/></span>
               <div>
-                <h4>Competencias TIC</h4>
-                <p>Diplomado, CUN, Colnodo y Google</p>
+                <h4 data-en="ICT Skills">Competencias TIC</h4>
+                <p data-en="Diploma course, CUN, Colnodo and Google">Diplomado, CUN, Colnodo y Google</p>
               </div>
             </li>
           </ul>
@@ -387,15 +391,15 @@
 
       <!-- Recommendations -->
       <section id="recommendations">
-        <h2>Recomendaciones</h2>
-        <p class="note">¿Hemos trabajado juntos? Puedes recomendarme en <a href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        <h2 data-en="Recommendations">Recomendaciones</h2>
+        <p class="note"><span data-en="Have we worked together? You can recommend me on">¿Hemos trabajado juntos? Puedes recomendarme en</span> <a href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">LinkedIn</a>.</p>
         <!-- Agrega aquí cada recomendación real: <div class="recommendation"><span>&#8220;</span> Texto&nbsp;<span>&#8221;</span><cite>Nombre, cargo</cite></div> -->
         <div class="all_recommendations" id="all_recommendations"></div>
       </section>
     </main>
 
     <footer>
-      <p class="footer_title">¿Hablamos?</p>
+      <p class="footer_title" data-en="Let's talk">¿Hablamos?</p>
       <p>
         <a href="mailto:afibarra96@gmail.com">afibarra96@gmail.com</a>
         <a href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">linkedin.com/in/pipeibarra</a>
@@ -404,7 +408,7 @@
     </footer>
 
     <div class="iconbutton">
-      <a href="#home" aria-label="Volver al inicio">
+      <a href="#home" aria-label="Volver al inicio" data-en-label="Back to top">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" width="63px">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>

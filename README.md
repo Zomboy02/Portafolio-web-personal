@@ -62,3 +62,8 @@ Portafolio-web-personal/
 
 - LinkedIn: [linkedin.com/in/pipeibarra](https://www.linkedin.com/in/pipeibarra)
 - Correo: afibarra96@gmail.com
+
+## Idioma y tema
+
+- **Idioma:** el texto en español está en `index.html` y su traducción va en el atributo `data-en` del mismo elemento. Al cambiar uno, cambia también el otro. Las respuestas del chat están en `assets/js/script.js`, en `es` y `en`. Para compartir la página en inglés, agrega `?lang=en` a la dirección.
+- **Tema oscuro:** los colores están en `assets/css/style.css`, en `[data-theme="dark"]`.
