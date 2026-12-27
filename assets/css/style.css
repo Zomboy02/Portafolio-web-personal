@@ -751,6 +751,11 @@ h3 {
   margin: 0 0 32px;
 }
 
+#recommendations .note a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
 .all_recommendations {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
