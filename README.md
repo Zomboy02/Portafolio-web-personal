@@ -1,2 +1,60 @@
-# Portafolio-web-personal
-Portafolio personal donde presento mi experiencia en IA conversacional, agentes de voz y CRM. Incluye un chat interactivo con respuestas preparadas, formulario de recomendaciones y diseño adaptable a celular. Hecho con HTML, CSS y JavaScript, a partir de un laboratorio de IBM Skills Network y con apoyo de IA.
+# Portafolio web personal
+
+Portafolio de **Felipe Ibarra**, Ingeniero de Sistemas. Presenta mi experiencia en IA conversacional, agentes de voz, CRM y automatización comercial.
+
+**Ver el sitio:** https://zomboy02.github.io/Portafolio-web-personal/
+
+![Vista previa del portafolio](assets/img/preview.png)
+
+## Características
+
+- Chat interactivo con respuestas preparadas sobre mi trabajo (no usa IA en vivo).
+- Onda de voz animada que reacciona al mouse y al chat.
+- Diagrama de una implementación: canales, agente de IA y CRM.
+- Formulario de recomendaciones con validación y mensaje de confirmación. Los mensajes no se guardan: desaparecen al recargar.
+- Diseño adaptable a computador y celular.
+- Navegación por teclado y soporte para movimiento reducido.
+
+## Tecnologías
+
+HTML5, CSS3 y JavaScript, sin librerías ni dependencias.
+
+## Estructura
+
+```
+Portafolio-web-personal/
+├── index.html
+├── README.md
+└── assets/
+    ├── css/
+    │   └── style.css
+    ├── js/
+    │   └── script.js
+    └── img/
+        ├── profile.jpg
+        ├── preview.png
+        ├── waving-hand.png
+        └── icons/
+```
+
+## Ver el proyecto en tu computador
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/Zomboy02/Portafolio-web-personal.git
+   ```
+
+2. Abre `index.html` en el navegador, o usa la extensión Live Server de VS Code.
+
+## Créditos
+
+- Basado en un laboratorio de IBM Skills Network, adaptado a mi perfil con apoyo de IA.
+- Logos de tecnologías: [Devicon](https://devicon.dev/).
+- Iconos de correo y teléfono: [Icons8](https://icons8.com/).
+- Tipografías: Gabarito e Instrument Sans, de Google Fonts.
+
+## Contacto
+
+- LinkedIn: [linkedin.com/in/pipeibarra](https://www.linkedin.com/in/pipeibarra)
+- Correo: afibarra96@gmail.com
