@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Felipe Ibarra - Portafolio</title>
+    <meta name="description" content="Felipe Ibarra, Ingeniero de Sistemas. Implemento IA conversacional, agentes de voz, CRM y automatización comercial."/>
+    <meta property="og:title" content="Felipe Ibarra - Portafolio"/>
+    <meta property="og:description" content="Implemento IA conversacional, agentes de voz, CRM y automatización comercial."/>
+    <meta property="og:type" content="website"/>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 3h24a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H11l-8 6V6a3 3 0 0 1 1-3z' fill='%237600bc'/%3E%3Cpath d='M10 12v5M16 8v13M22 11v7' stroke='%23ffc938' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"/>
+    <link rel="stylesheet" href="./style.css"/>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav aria-label="Principal">
+      <div id="home">
+        <div class="profile_name">
+          Felipe Ibarra
+          <div class="contact_row">
+            <div class="contact_info">
+              <img src="html_finalprojimages/envelope.png" alt="Correo"/>
+              <a href="mailto:afibarra96@gmail.com">afibarra96@gmail.com</a>
+            </div>
+            <div class="contact_info">
+              <img src="html_finalprojimages/phone.png" alt="Teléfono"/>
+              <a href="tel:+573106499446">+57 310 649 9446</a>
+            </div>
+          </div>
+        </div>
+        <div class="topdiv">
+          <a class="topmenu" href="#about-me">Sobre mí</a>
+          <a class="topmenu" href="#skills">Habilidades</a>
+          <a class="topmenu" href="#projects">Proyectos</a>
+          <a class="topmenu" href="#experience">Experiencia</a>
+          <a class="topmenu" href="#recommendations">Recomendaciones</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- About Me -->
+      <section id="about-me" class="container">
+        <div class="photo">
+          <!-- Si tu foto tiene otro nombre, cámbialo aquí. Mayúsculas y minúsculas deben coincidir. -->
+          <img src="html_finalprojimages/logo.png" class="profile_image" alt="Foto de Felipe Ibarra" onerror="this.parentNode.classList.add('no_photo')"/>
+        </div>
+
+        <div class="about_text">
+          <h1>
+            ¡Hola, soy Felipe Ibarra! <img src="html_finalprojimages/waving-hand.png" width="60" alt=""/>
+          </h1>
+          <p>
+            Soy Ingeniero de Sistemas e implemento soluciones de IA conversacional, agentes de voz, CRM y automatización comercial.
+            En Growtek AI he llevado la plataforma a más de 50 clientes, desde el diagnóstico del negocio hasta la salida a producción.
+          </p>
+          <p>
+            Antes trabajé casi 5 años en soporte técnico avanzado y gestión de incidentes en el sector BPO.
+            Hoy curso la Especialización en Inteligencia Artificial en UNIMINUTO.
+          </p>
+          <div class="actions">
+            <a class="action action_main" href="mailto:afibarra96@gmail.com">Escríbeme un correo</a>
+            <a class="action" href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">Ver mi LinkedIn</a>
+          </div>
+        </div>
+      </section>
+      <canvas id="wave" aria-hidden="true"></canvas>
+
+      <!-- Chat -->
+      <section id="chat">
+        <div class="chat_intro">
+          <h2>Pregúntame</h2>
+          <p>Trabajo con agentes que conversan, así que puedes conocerme de la misma forma. Elige una pregunta.</p>
+          <div class="questions" id="questions">
+            <button type="button" data-answer="trabajo">¿A qué te dedicas?</button>
+            <button type="button" data-answer="proceso">¿Cómo es una implementación?</button>
+            <button type="button" data-answer="herramientas">¿Qué plataformas usas?</button>
+            <button type="button" data-answer="estudio">¿Qué estás estudiando?</button>
+            <button type="button" data-answer="contacto">¿Cómo te contacto?</button>
+          </div>
+          <p class="note">Son respuestas preparadas a partir de mi hoja de vida, no una IA en vivo.</p>
+        </div>
+        <div class="chat_log" id="chat_log" role="log" aria-label="Conversación" tabindex="0">
+          <div class="bubble">Hola, soy Felipe. ¿Qué te gustaría saber de mi trabajo?</div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <h2>Habilidades</h2>
+
+        <div class="all_skills main_skills">
+          <div class="skill">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H15l-9 7z"/><path d="M40 18a3 3 0 0 1 3 3v20l-8-6H22a3 3 0 0 1-3-3"/></svg>
+            <h6>IA conversacional</h6>
+            <p>Agentes omnicanal con LLM, RAG, NLP e ingeniería de conocimiento.</p>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20v8M15 13v22M24 6v36M33 15v18M42 20v8"/></svg>
+            <h6>Agentes de voz</h6>
+            <p>Retell AI y Twilio: números, minutos y trunks SIP.</p>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h38L29 25v15l-10-5V25z"/></svg>
+            <h6>CRM y automatización</h6>
+            <p>Flujos, embudos comerciales, analítica y KPIs operativos.</p>
+          </div>
+        </div>
+
+        <div class="all_skills tech_skills">
+          <div class="skill">
+            <img src="html_finalprojimages/html5.png" alt=""/>
+            <h6>HTML5</h6>
+            <p>Desarrollo web</p>
+          </div>
+          <div class="skill">
+            <img src="html_finalprojimages/js.jpeg" alt=""/>
+            <h6>JavaScript</h6>
+            <p>Desarrollo web</p>
+          </div>
+          <div class="skill">
+            <img src="html_finalprojimages/react.png" alt=""/>
+            <h6>React.js</h6>
+            <p>Interfaces web</p>
+          </div>
+          <div class="skill">
+            <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/php/php-original.svg" alt=""/>
+            <h6>PHP</h6>
+            <p>Desarrollo web</p>
+          </div>
+          <div class="skill">
+            <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/python/python-original.svg" alt=""/>
+            <h6>Python</h6>
+            <p>Desarrollo y datos</p>
+          </div>
+          <div class="skill">
+            <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/mysql/mysql-original.svg" alt=""/>
+            <h6>MySQL</h6>
+            <p>Bases de datos</p>
+          </div>
+          <div class="skill">
+            <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt=""/>
+            <h6>PostgreSQL</h6>
+            <p>Bases de datos</p>
+          </div>
+          <div class="skill">
+            <img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-original.svg" alt=""/>
+            <h6>Git</h6>
+            <p>Control de versiones</p>
+          </div>
+        </div>
+        <p class="also">También trabajo con Meta Business Suite, Meta for Developers, WhatsApp Business, OpenAI, Power BI, Excel, Scrum y gestión de incidentes bajo SLA. Hablo español (nativo) e inglés (intermedio, B1).</p>
+      </section>
+
+      <!-- Projects -->
+      <section class="projects" id="projects">
+        <h2>Proyectos</h2>
+
+        <div id="projects-container" class="projects-container">
+          <div class="project-card project_main">
+            <div>
+              <h3>Plataforma de IA omnicanal para equipos comerciales</h3>
+              <ul>
+                <li>Implementé la plataforma de Growtek AI para más de 50 clientes, de extremo a extremo.</li>
+                <li>Conecté WhatsApp, Web, Instagram y Facebook en una bandeja unificada con un agente de IA.</li>
+                <li>Integré Twilio y Retell AI para el agente de voz, y OpenAI para el agente de atención.</li>
+                <li>Configuré el CRM con analítica y el cotizador inteligente, y definí KPIs para medir resultados.</li>
+              </ul>
+            </div>
+            <svg class="flow" viewBox="0 0 440 320" role="img" aria-label="Los canales WhatsApp, Web, Instagram, Facebook y voz llegan al agente de IA, que registra en el CRM con analítica">
+              <g class="flow_lines">
+                <path d="M118 34C180 34 170 160 214 160"/>
+                <path d="M118 97C170 97 170 160 214 160"/>
+                <path d="M118 160H214"/>
+                <path d="M118 223C170 223 170 160 214 160"/>
+                <path d="M118 286C180 286 170 160 214 160"/>
+                <path d="M302 160H336"/>
+              </g>
+              <g class="flow_channel">
+                <rect x="4" y="14" width="114" height="40" rx="12"/><text x="61" y="40">WhatsApp</text>
+                <rect x="4" y="77" width="114" height="40" rx="12"/><text x="61" y="103">Web</text>
+                <rect x="4" y="140" width="114" height="40" rx="12"/><text x="61" y="166">Instagram</text>
+                <rect x="4" y="203" width="114" height="40" rx="12"/><text x="61" y="229">Facebook</text>
+                <rect x="4" y="266" width="114" height="40" rx="12"/><text x="61" y="292">Voz</text>
+              </g>
+              <g class="flow_agent">
+                <path d="M224 112h68a12 12 0 0 1 12 12v72a12 12 0 0 1-12 12h-48l-20 18v-18a12 12 0 0 1-12-12v-72a12 12 0 0 1 12-12z"/>
+                <text x="258" y="155">Agente</text><text x="258" y="177">de IA</text>
+              </g>
+              <g class="flow_crm">
+                <rect x="336" y="116" width="100" height="88" rx="12"/>
+                <text x="386" y="150">CRM</text><text x="386" y="172" class="small">con</text><text x="386" y="190" class="small">analítica</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="project-card">
+            <h3>Asistentes virtuales en el sector BPO</h3>
+            <ul>
+              <li>Monografía de grado en la Universidad de Pamplona sobre asistentes virtuales y experiencia de cliente.</li>
+              <li>Analicé arquitecturas RAG y modelos de detección de emociones aplicados a la atención al cliente.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <h3>Portafolio web personal</h3>
+            <ul>
+              <li>Este sitio, hecho con HTML, CSS y JavaScript, sin librerías.</li>
+              <li>Partió de un laboratorio de IBM Skills Network y lo adapté a mi perfil.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <h2>Experiencia</h2>
+        <ol class="timeline">
+          <li>
+            <p class="dates">Sep 2026 – Actualidad</p>
+            <div>
+              <h3>Ingeniero de IA&nbsp;– Implementador</h3>
+              <p class="place">Growtek AI, remoto</p>
+              <p>Lidero implementaciones de IA de extremo a extremo. Construyo el contexto de negocio que alimenta a los agentes, configuro el CRM y las automatizaciones, y capacito a los equipos comerciales de cada cliente.</p>
+            </div>
+          </li>
+          <li>
+            <p class="dates">Jul 2023 – Ago 2026</p>
+            <div>
+              <h3>Creador de Experiencia Senior&nbsp;– Soporte técnico</h3>
+              <p class="place">EMTELCO S.A.S., cuenta CENS (Grupo EPM), remoto</p>
+              <p>Lideré la resolución de escalamientos técnicos avanzados para usuarios residenciales, comerciales e industriales, con cumplimiento de los SLA.</p>
+            </div>
+          </li>
+          <li>
+            <p class="dates">Dic 2021 – Jul 2023</p>
+            <div>
+              <h3>Agente CENS&nbsp;– Soporte técnico y administrativo</h3>
+              <p class="place">Millenium BPO, cuenta CENS (Grupo EPM), Cúcuta</p>
+              <p>Resolví solicitudes sobre el suministro eléctrico, documenté incidentes con trazabilidad completa y lideré la capacitación de nuevos integrantes.</p>
+            </div>
+          </li>
+          <li>
+            <p class="dates">Jun 2016 – Dic 2016</p>
+            <div>
+              <h3>Practicante HSE</h3>
+              <p class="place">Diana Corporación S.A.S., Yopal</p>
+              <p>Apoyé procedimientos de seguridad ocupacional, auditorías, capacitaciones y la implementación del SG-SST.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Education -->
+      <section id="education">
+        <div>
+          <h2>Educación</h2>
+          <ul class="studies">
+            <li><h3>Especialización en Inteligencia Artificial</h3><p>UNIMINUTO, en curso hasta junio de 2027</p></li>
+            <li><h3>Ingeniería de Sistemas</h3><p>Universidad de Pamplona, 2019 – 2026. Tarjeta profesional COPNIA vigente</p></li>
+            <li><h3>Técnico en Seguridad Ocupacional</h3><p>SENA</p></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Certificaciones</h2>
+          <ul class="studies">
+            <li><h3>Fundamentos de Ingeniería de Software</h3><p>Platzi, 2026</p></li>
+            <li><h3>Gestión de Proyectos Ágiles y Tecnologías Emergentes</h3><p>Diplomado, Universidad de Pamplona, 2025</p></li>
+            <li><h3>Introduction to Generative AI</h3><p>AWS Educate, 2025</p></li>
+            <li><h3>Scrum Foundation Professional Certificate</h3><p>CertiProf, 2021</p></li>
+            <li><h3>Competencias TIC</h3><p>Diplomado, CUN, Colnodo y Google</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Recommendations -->
+      <section id="recommendations">
+        <h2>Recomendaciones</h2>
+        <!-- Cuando tengas recomendaciones reales, reemplaza los tres textos y borra este aviso. -->
+        <p class="note">Las tres primeras son textos ficticios de ejemplo, creados para el laboratorio.</p>
+        <div class="all_recommendations" id="all_recommendations">
+          <div class="recommendation">
+            <span>&#8220;</span>
+            Felipe aprende rápido y entiende bien las necesidades de cada cliente.
+            Explica los temas técnicos con claridad, trabaja muy bien en equipo y siempre propone soluciones prácticas y ordenadas.&nbsp;<span>&#8221;</span>
+          </div>
+          <div class="recommendation">
+            <span>&#8220;</span>
+            Trabajar con Felipe fue una gran experiencia.
+            Mantuvo la calma bajo presión, documentó cada paso y dio seguimiento hasta resolver el problema.
+            Sin duda volvería a trabajar con él.&nbsp;<span>&#8221;</span>
+          </div>
+          <div class="recommendation">
+            <span>&#8220;</span>
+            Felipe combina conocimientos de inteligencia artificial con una excelente atención al detalle.
+            Es comprometido, organizado y capacita a los demás con paciencia.
+            Será un gran aporte para cualquier organización.&nbsp;<span>&#8221;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommendation Form -->
+      <section id="contact">
+        <div class="flex_center">
+          <fieldset>
+            <legend class="introduction">Deja una recomendación</legend>
+            <label for="recommender_name">Nombre (opcional)</label>
+            <input type="text" id="recommender_name" autocomplete="name"/>
+            <label for="new_recommendation">Mensaje</label>
+            <textarea id="new_recommendation" rows="6"></textarea>
+            <p class="form_error" id="form_error" role="alert"></p>
+            <div class="flex_center">
+              <button id="recommend_btn" type="button" onclick="addRecommendation()">Enviar</button>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer_title">¿Hablamos?</p>
+      <p>
+        <a href="mailto:afibarra96@gmail.com">afibarra96@gmail.com</a>
+        <a href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">linkedin.com/in/pipeibarra</a>
+        <span>Bucaramanga, Colombia</span>
+      </p>
+    </footer>
+
+    <div class="iconbutton">
+      <a href="#home" aria-label="Volver al inicio">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" width="63px">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="popup" id="popup" role="dialog" aria-labelledby="popup_text">
+      <img src="html_finalprojimages/checkmark--outline.svg" alt=""/>
+      <h3 id="popup_text">¡Gracias por dejar tu recomendación!</h3>
+      <button type="button" onclick="showPopup(false)">Aceptar</button>
+    </div>
+  </body>
+</html>
