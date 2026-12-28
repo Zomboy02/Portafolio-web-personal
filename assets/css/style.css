@@ -86,14 +86,6 @@ p {
   font-size: 16px;
 }
 
-.only_readers {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 /* Navigation Bar */
 
 nav {
@@ -198,32 +190,56 @@ nav :is(a, button):focus-visible,
   justify-content: space-between;
   gap: 40px;
   min-height: min(calc(100svh - 64px), 860px);
-  padding-top: clamp(16px, 5vh, 56px);
+  padding-top: clamp(8px, 2vh, 32px);
   padding-bottom: clamp(36px, 6vh, 64px);
   background-color: var(--cover);
 }
 
-#wave {
+.signal {
+  margin: 0 calc(var(--side) * -1);
+}
+
+#signal {
   display: block;
   width: 100%;
-  height: clamp(220px, 46vh, 400px);
+  height: clamp(250px, 47vh, 460px);
   touch-action: pan-y;
 }
 
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px 0 0;
+  padding: 0 var(--side);
+  color: var(--cover-text);
+  font-size: 16px;
+  font-weight: 500;
+  list-style: none;
+}
+
+.stages li:nth-child(2) { text-align: center; }
+.stages li:nth-child(3) { text-align: right; }
+
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 590px);
   align-items: end;
   gap: 32px var(--gap);
 }
 
 h1 {
-  max-width: 19ch;
+  max-width: 17ch;
   color: var(--cover-text);
-  font-size: clamp(30px, 3.6vw, 50px);
+  font-size: clamp(34px, 4.1vw, 64px);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.04;
+}
+
+.pitch p {
+  max-width: 34em;
+  margin-bottom: 22px;
+  color: var(--cover-text);
 }
 
 .actions {
@@ -866,8 +882,12 @@ footer a:focus-visible {
     font-size: 17px;
   }
 
-  #wave {
-    height: min(88vw, 52vh);
+  #signal {
+    height: min(78vw, 42vh);
+  }
+
+  .stages {
+    font-size: 14px;
   }
 
   .tech_skills {

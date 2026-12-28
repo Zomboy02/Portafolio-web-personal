@@ -65,4 +65,4 @@ Portafolio-web-personal/
 
 - **Idioma:** el texto en español está en `index.html` y su traducción va en el atributo `data-en` del mismo elemento. Al cambiar uno, cambia también el otro. Las respuestas del chat están en `assets/js/script.js`, en `es` y `en`. Para compartir la página en inglés, agrega `?lang=en` a la dirección.
 - **Temas:** los colores están al comienzo de `assets/css/style.css`. El oscuro es el inicial; el claro se activa con el botón del encabezado.
-- **Nombre de la portada:** se dibuja con barras de voz en `assets/js/script.js`, en `buildName` y `drawName`.
+- **Portada:** los hilos que pasan por el agente de IA se dibujan en `assets/js/script.js`, en `threadY` y `drawSignal`.

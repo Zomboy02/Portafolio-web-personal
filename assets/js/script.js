@@ -86,124 +86,144 @@ document.getElementById("questions").addEventListener("click", function (event) 
   }, reducedMotion ? 0 : 900);
 });
 
-/* Nombre de la portada: se dibuja con barras de voz que reaccionan al mouse */
-const wave = document.getElementById("wave");
-const pen = wave.getContext("2d");
-const nameMargin = 26;
-let nameBars = [];
-let nameReady = false;
-let nameStart = 0;
-let nameLine = 0;
-let nameWidth = 0;
+/* Portada: conversaciones enredadas entran a un agente de IA y salen como un sistema ordenado */
+const signal = document.getElementById("signal");
+const pen = signal.getContext("2d");
 let barColor = "";
 let barLight = "";
-let pointerX = -1000;
+let signalWidth = 0;
+let signalHeight = 0;
+let threads = [];
+let signalStart = 0;
+let signalFrame = 0;
+let signalVisible = false;
+let agentShift = 0;
+let pointerX = 0;
 let pointerForce = 0;
 let pointerInside = false;
-let waveVisible = false;
-let waveFrame = 0;
 
-/* Convierte el nombre en columnas: cada barra es un tramo vertical de una letra */
-function buildName() {
-  const width = wave.clientWidth;
-  const height = wave.clientHeight;
+function buildSignal() {
   const scale = window.devicePixelRatio || 1;
-  wave.width = Math.round(width * scale);
-  wave.height = Math.round(height * scale);
+  signalWidth = signal.clientWidth;
+  signalHeight = signal.clientHeight;
+  signal.width = Math.round(signalWidth * scale);
+  signal.height = Math.round(signalHeight * scale);
   pen.setTransform(scale, 0, 0, scale, 0, 0);
-  nameWidth = width;
+  const total = signalWidth < 700 ? 22 : 36;
+  threads = Array.from({ length: total }, function (_, index) {
+    // Números fijos por hilo: parecen al azar, pero el dibujo es siempre el mismo
+    const random = function (seed) { const n = Math.sin((index + 1) * seed) * 43758.5453; return n - Math.floor(n); };
+    return {
+      turn: index / total * Math.PI * 2,
+      slot: (index - (total - 1) / 2) / (total - 1),
+      wide: 0.6 + random(12.99) * 0.9,
+      phaseA: random(78.23) * 6.28,
+      phaseB: random(37.72) * 6.28,
+      trip: random(93.98)
+    };
+  });
+}
 
-  const lines = width < 700 ? ["FELIPE", "IBARRA"] : ["FELIPE IBARRA"];
-  const space = lines.length > 1 ? 18 : 0;
-  nameLine = (height - nameMargin * 2 - space * (lines.length - 1)) / lines.length;
-  const paper = document.createElement("canvas");
-  paper.width = width;
-  paper.height = height;
-  const ink = paper.getContext("2d", { willReadFrequently: true });
-  lines.forEach(function (line, index) {
-    ink.font = "600 200px Archivo, Arial, sans-serif";
-    const size = ink.measureText(line);
-    const stretchX = width / (size.actualBoundingBoxLeft + size.actualBoundingBoxRight);
-    const stretchY = nameLine / size.actualBoundingBoxAscent;
-    const bottom = nameMargin + (index + 1) * nameLine + index * space;
-    ink.setTransform(stretchX, 0, 0, stretchY, size.actualBoundingBoxLeft * stretchX, bottom);
-    ink.fillText(line, 0, 0);
+/* Altura de un hilo en x: enredado a la izquierda, esfera en el centro y recto a la derecha */
+function threadY(thread, x, t, center, radius) {
+  const middle = signalHeight / 2;
+  const entry = center - radius;
+  const exit = center + radius;
+  if (x < entry) {
+    const away = Math.min(1, (entry - x) / (signalWidth * 0.3));
+    const open = away * away * (3 - 2 * away);
+    const near = Math.exp(-Math.pow((x - pointerX) / 120, 2)) * pointerForce;
+    const tangle = 0.56 * Math.sin(x * 0.0075 * thread.wide + t * 0.55 + thread.phaseA) + 0.44 * Math.sin(x * 0.017 * thread.wide - t * 0.8 + thread.phaseB);
+    return middle + open * signalHeight * 0.4 * tangle * (1 + near * 0.35);
+  }
+  if (x <= exit) {
+    return middle + Math.cos(thread.turn + t * 0.45) * Math.sqrt(Math.max(0, radius * radius - (x - center) * (x - center)));
+  }
+  const away = Math.min(1, (x - exit) / (signalWidth * 0.14));
+  return middle + away * away * (3 - 2 * away) * thread.slot * signalHeight * 0.72;
+}
+
+function drawSignal(time, still) {
+  const t = still ? 3 : time / 1000;
+  const radius = Math.min(signalHeight * 0.4, signalWidth * 0.19);
+  if (!still) {
+    pointerForce += ((pointerInside ? 1 : 0) - pointerForce) * 0.06;
+    agentShift += ((pointerInside ? (pointerX - signalWidth / 2) * 0.22 : 0) - agentShift) * 0.05;
+  }
+  const center = signalWidth / 2 + agentShift;
+  // Al abrir la página, los hilos avanzan de izquierda a derecha
+  const progress = still ? 1 : Math.min(1, (time - signalStart) / 1700);
+  const reach = signalWidth * (1 - Math.pow(1 - progress, 3));
+  const small = signalWidth < 700;
+
+  pen.clearRect(0, 0, signalWidth, signalHeight);
+  threads.forEach(function (thread) {
+    const depth = (Math.sin(thread.turn + t * 0.45) + 1) / 2;
+    pen.beginPath();
+    for (let x = 0; x <= reach; x += 5) pen.lineTo(x, threadY(thread, x, t, center, radius));
+    pen.globalAlpha = 0.3 + depth * 0.7;
+    pen.lineWidth = 0.9 + depth * 0.7;
+    pen.strokeStyle = barColor;
+    pen.stroke();
   });
 
-  const pixels = ink.getImageData(0, 0, width, height).data;
-  const step = width < 700 ? 4 : 5.5;
-  nameBars = [];
-  for (let x = step / 2; x < width; x += step) {
-    let from = -1;
-    for (let y = 0; y <= height; y++) {
-      const filled = y < height && pixels[(y * width + Math.floor(x)) * 4 + 3] > 127;
-      if (filled && from < 0) from = y;
-      if (!filled && from >= 0) {
-        const line = Math.min(lines.length - 1, Math.floor((from - nameMargin + space / 2) / (nameLine + space)));
-        nameBars.push({ x: x, from: from, to: y, middle: nameMargin + line * (nameLine + space) + nameLine / 2 });
-        from = -1;
+  // Mensajes: entran sueltos y salen en columnas
+  pen.fillStyle = barLight;
+  pen.globalAlpha = 1;
+  const entry = center - radius;
+  const exit = center + radius + signalWidth * 0.14;
+  const gap = small ? 34 : 58;
+  threads.forEach(function (thread, index) {
+    if (index % 2 === 0) {
+      const x = (thread.trip + t * 0.05 * thread.wide) % 1 * entry;
+      if (x < reach) {
+        pen.beginPath();
+        pen.arc(x, threadY(thread, x, t, center, radius), small ? 1.8 : 2.6, 0, 6.3);
+        pen.fill();
       }
     }
-  }
-  wave.dataset.barWidth = width < 700 ? 2.4 : 3.4;
-}
-
-function drawName(time, still) {
-  const t = time / 1000;
-  const barWidth = Number(wave.dataset.barWidth);
-  pointerForce += ((pointerInside ? 1 : 0) - pointerForce) * 0.08;
-  pen.clearRect(0, 0, nameWidth, wave.clientHeight);
-  nameBars.forEach(function (bar) {
-    // Al abrir la página, una onda de voz se convierte en el nombre de izquierda a derecha
-    const progress = still ? 1 : Math.min(1, Math.max(0, (time - nameStart - bar.x / nameWidth * 700) / 900));
-    const shape = 1 - Math.pow(1 - progress, 4);
-    const voice = nameLine * (0.04 + 0.3 * Math.abs(Math.sin(bar.x * 0.03 + t * 5) * Math.sin(bar.x * 0.011 - t * 2)));
-    const near = still ? 0 : Math.exp(-Math.pow((bar.x - pointerX) / 80, 2)) * pointerForce;
-    const move = still ? 0 : Math.sin(bar.x * 0.012 - t * 1.4) * 2 + Math.sin(bar.x * 0.4 + t * 7) * near * nameMargin * 0.85;
-    const top = bar.middle - voice + (bar.from - bar.middle + voice) * shape + move;
-    const bottom = bar.middle + voice + (bar.to - bar.middle - voice) * shape + move;
-    pen.fillStyle = near > 0.3 ? barLight : barColor;
-    pen.fillRect(bar.x - barWidth / 2, top, barWidth, bottom - top);
+    if (index % 5 === 0) {
+      const size = small ? 4 : 6;
+      for (let x = exit + t * 26 % gap; x < Math.min(reach, signalWidth); x += gap) {
+        pen.globalAlpha = Math.min(1, (x - exit) / gap);
+        pen.fillRect(x - size / 2, threadY(thread, x, t, center, radius) - size / 2, size, size);
+      }
+      pen.globalAlpha = 1;
+    }
   });
 }
 
-function animateName(time) {
-  if (!nameStart) nameStart = time;
-  drawName(time, false);
-  waveFrame = waveVisible ? requestAnimationFrame(animateName) : 0;
+function animateSignal(time) {
+  if (!signalStart) signalStart = time;
+  drawSignal(time, false);
+  signalFrame = signalVisible ? requestAnimationFrame(animateSignal) : 0;
 }
 
-function playName() {
-  if (!nameReady) return;
+function playSignal() {
+  if (!threads.length) buildSignal();
   if (reducedMotion) {
-    drawName(0, true);
-  } else if (waveVisible && !waveFrame) {
-    waveFrame = requestAnimationFrame(animateName);
+    drawSignal(0, true);
+  } else if (signalVisible && !signalFrame) {
+    signalFrame = requestAnimationFrame(animateSignal);
   }
 }
 
-function prepareName() {
-  nameReady = true;
-  buildName();
-  playName();
-}
-document.fonts.load("600 200px Archivo", "FELIPE").then(prepareName, prepareName);
-
 window.addEventListener("resize", function () {
-  if (!nameReady || wave.clientWidth === nameWidth) return;
-  buildName();
-  playName();
+  if (signal.clientWidth === signalWidth && signal.clientHeight === signalHeight) return;
+  buildSignal();
+  playSignal();
 });
 new IntersectionObserver(function (entries) {
-  waveVisible = entries[0].isIntersecting;
-  playName();
-}).observe(wave);
+  signalVisible = entries[0].isIntersecting;
+  playSignal();
+}).observe(signal);
 
+/* El agente se inclina hacia el mouse */
 const cover = document.getElementById("top");
 ["pointermove", "pointerdown"].forEach(function (type) {
   cover.addEventListener(type, function (event) {
     pointerInside = true;
-    pointerX = event.clientX - wave.getBoundingClientRect().left;
+    pointerX = event.clientX - signal.getBoundingClientRect().left;
   });
 });
 ["pointerleave", "pointercancel"].forEach(function (type) {
@@ -325,8 +345,8 @@ function setTheme(theme) {
   themeSwitch.setAttribute("aria-pressed", String(dark));
   document.querySelector('meta[name="theme-color"]').content = dark ? "#060810" : "#1740ff";
   barColor = dark ? "#2b68ff" : "#ffffff";
-  barLight = dark ? "#a9c2ff" : "#9db4ff";
-  playName();
+  barLight = "#ffffff";
+  playSignal();
   if (!voiceFrame) drawVoice(0);
 }
 
