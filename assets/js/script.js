@@ -336,6 +336,12 @@ markSection();
 /* Tema claro u oscuro */
 const themeSwitch = document.getElementById("theme_switch");
 
+const deviceDark = matchMedia("(prefers-color-scheme: dark)");
+
+function deviceTheme() {
+  return deviceDark.matches ? "dark" : "light";
+}
+
 function setTheme(theme) {
   const dark = theme === "dark";
   if (dark) {
@@ -354,9 +360,15 @@ function setTheme(theme) {
 themeSwitch.addEventListener("click", function () {
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   setTheme(theme);
-  savePreference("theme", theme);
+  // Si vuelve al tema de su dispositivo, la página lo sigue de nuevo
+  savePreference("theme", theme === deviceTheme() ? "" : theme);
 });
 setTheme(document.documentElement.dataset.theme || "light");
+
+// Sigue los cambios del dispositivo mientras el visitante no haya elegido un tema
+deviceDark.addEventListener("change", function () {
+  if (!readPreference("theme")) setTheme(deviceTheme());
+});
 
 /* Pie de página: el año cambia solo cada enero */
 document.getElementById("year").textContent = new Date().getFullYear();
