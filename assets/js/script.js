@@ -56,7 +56,6 @@ const answers = {
 };
 
 const chatLog = document.getElementById("chat_log");
-let waveEnergy = 0;
 let answering = false;
 
 function addBubble(html, className) {
@@ -73,12 +72,12 @@ document.getElementById("questions").addEventListener("click", function (event) 
   if (!button || answering) return;
 
   answering = true;
-  waveEnergy = 1;
+  if (!reducedMotion && !voiceFrame) voiceFrame = requestAnimationFrame(animateVoice);
   addBubble(button.textContent, "bubble mine");
   const typing = addBubble("<i></i><i></i><i></i><i></i>", "bubble typing");
   typing.setAttribute("aria-hidden", "true");
   // En celulares la conversación queda debajo de las preguntas: se acerca a la vista
-  chatLog.scrollIntoView({ block: "nearest" });
+  chatLog.parentNode.scrollIntoView({ block: "nearest" });
 
   setTimeout(function () {
     typing.remove();
@@ -87,61 +86,177 @@ document.getElementById("questions").addEventListener("click", function (event) 
   }, reducedMotion ? 0 : 900);
 });
 
-/* Onda de voz: reacciona al mouse y a las preguntas del chat */
+/* Nombre de la portada: se dibuja con barras de voz que reaccionan al mouse */
 const wave = document.getElementById("wave");
 const pen = wave.getContext("2d");
+const nameMargin = 26;
+let nameBars = [];
+let nameReady = false;
+let nameStart = 0;
+let nameLine = 0;
+let nameWidth = 0;
+let barColor = "";
+let barLight = "";
 let pointerX = -1000;
+let pointerForce = 0;
+let pointerInside = false;
 let waveVisible = false;
 let waveFrame = 0;
 
-function drawWave(time) {
+/* Convierte el nombre en columnas: cada barra es un tramo vertical de una letra */
+function buildName() {
   const width = wave.clientWidth;
   const height = wave.clientHeight;
   const scale = window.devicePixelRatio || 1;
-  if (wave.width !== Math.round(width * scale) || wave.height !== Math.round(height * scale)) {
-    wave.width = Math.round(width * scale);
-    wave.height = Math.round(height * scale);
-  }
+  wave.width = Math.round(width * scale);
+  wave.height = Math.round(height * scale);
   pen.setTransform(scale, 0, 0, scale, 0, 0);
-  pen.clearRect(0, 0, width, height);
-  pen.fillStyle = "#f9fbff";
-  if (document.documentElement.dataset.theme === "dark") {
-    const neon = pen.createLinearGradient(0, 0, width, 0);
-    neon.addColorStop(0, "#22e6ff");
-    neon.addColorStop(0.55, "#4d7dff");
-    neon.addColorStop(1, "#ff4fd8");
-    pen.fillStyle = neon;
-  }
+  nameWidth = width;
 
-  const step = 14;
+  const lines = width < 700 ? ["FELIPE", "IBARRA"] : ["FELIPE IBARRA"];
+  const space = lines.length > 1 ? 18 : 0;
+  nameLine = (height - nameMargin * 2 - space * (lines.length - 1)) / lines.length;
+  const paper = document.createElement("canvas");
+  paper.width = width;
+  paper.height = height;
+  const ink = paper.getContext("2d", { willReadFrequently: true });
+  lines.forEach(function (line, index) {
+    ink.font = "600 200px Archivo, Arial, sans-serif";
+    const size = ink.measureText(line);
+    const stretchX = width / (size.actualBoundingBoxLeft + size.actualBoundingBoxRight);
+    const stretchY = nameLine / size.actualBoundingBoxAscent;
+    const bottom = nameMargin + (index + 1) * nameLine + index * space;
+    ink.setTransform(stretchX, 0, 0, stretchY, size.actualBoundingBoxLeft * stretchX, bottom);
+    ink.fillText(line, 0, 0);
+  });
+
+  const pixels = ink.getImageData(0, 0, width, height).data;
+  const step = width < 700 ? 4 : 5.5;
+  nameBars = [];
+  for (let x = step / 2; x < width; x += step) {
+    let from = -1;
+    for (let y = 0; y <= height; y++) {
+      const filled = y < height && pixels[(y * width + Math.floor(x)) * 4 + 3] > 127;
+      if (filled && from < 0) from = y;
+      if (!filled && from >= 0) {
+        const line = Math.min(lines.length - 1, Math.floor((from - nameMargin + space / 2) / (nameLine + space)));
+        nameBars.push({ x: x, from: from, to: y, middle: nameMargin + line * (nameLine + space) + nameLine / 2 });
+        from = -1;
+      }
+    }
+  }
+  wave.dataset.barWidth = width < 700 ? 2.4 : 3.4;
+}
+
+function drawName(time, still) {
   const t = time / 1000;
-  for (let x = step / 4; x < width; x += step) {
-    const voice = Math.abs(Math.sin(x * 0.021 + t * 0.9) * Math.sin(x * 0.0057 - t * 0.4) + 0.35 * Math.sin(x * 0.09 + t * 1.7));
-    const near = Math.exp(-Math.pow((x - pointerX) / 90, 2));
-    const level = Math.min(1, 0.1 + voice * (0.5 + waveEnergy * 0.4) + near * 0.4);
-    const bar = level * (height - 6);
-    pen.beginPath();
-    pen.roundRect(x, height - bar, step / 2, bar + 10, step / 4);
-    pen.fill();
+  const barWidth = Number(wave.dataset.barWidth);
+  pointerForce += ((pointerInside ? 1 : 0) - pointerForce) * 0.08;
+  pen.clearRect(0, 0, nameWidth, wave.clientHeight);
+  nameBars.forEach(function (bar) {
+    // Al abrir la página, una onda de voz se convierte en el nombre de izquierda a derecha
+    const progress = still ? 1 : Math.min(1, Math.max(0, (time - nameStart - bar.x / nameWidth * 700) / 900));
+    const shape = 1 - Math.pow(1 - progress, 4);
+    const voice = nameLine * (0.04 + 0.3 * Math.abs(Math.sin(bar.x * 0.03 + t * 5) * Math.sin(bar.x * 0.011 - t * 2)));
+    const near = still ? 0 : Math.exp(-Math.pow((bar.x - pointerX) / 80, 2)) * pointerForce;
+    const move = still ? 0 : Math.sin(bar.x * 0.012 - t * 1.4) * 2 + Math.sin(bar.x * 0.4 + t * 7) * near * nameMargin * 0.85;
+    const top = bar.middle - voice + (bar.from - bar.middle + voice) * shape + move;
+    const bottom = bar.middle + voice + (bar.to - bar.middle - voice) * shape + move;
+    pen.fillStyle = near > 0.3 ? barLight : barColor;
+    pen.fillRect(bar.x - barWidth / 2, top, barWidth, bottom - top);
+  });
+}
+
+function animateName(time) {
+  if (!nameStart) nameStart = time;
+  drawName(time, false);
+  waveFrame = waveVisible ? requestAnimationFrame(animateName) : 0;
+}
+
+function playName() {
+  if (!nameReady) return;
+  if (reducedMotion) {
+    drawName(0, true);
+  } else if (waveVisible && !waveFrame) {
+    waveFrame = requestAnimationFrame(animateName);
   }
-  waveEnergy *= 0.985;
 }
 
-function animateWave(time) {
-  drawWave(time);
-  waveFrame = waveVisible ? requestAnimationFrame(animateWave) : 0;
+function prepareName() {
+  nameReady = true;
+  buildName();
+  playName();
+}
+document.fonts.load("600 200px Archivo", "FELIPE").then(prepareName, prepareName);
+
+window.addEventListener("resize", function () {
+  if (!nameReady || wave.clientWidth === nameWidth) return;
+  buildName();
+  playName();
+});
+new IntersectionObserver(function (entries) {
+  waveVisible = entries[0].isIntersecting;
+  playName();
+}).observe(wave);
+
+const cover = document.getElementById("top");
+["pointermove", "pointerdown"].forEach(function (type) {
+  cover.addEventListener(type, function (event) {
+    pointerInside = true;
+    pointerX = event.clientX - wave.getBoundingClientRect().left;
+  });
+});
+["pointerleave", "pointercancel"].forEach(function (type) {
+  cover.addEventListener(type, function () { pointerInside = false; });
+});
+
+/* Voz del chat: se mueve mientras llega la respuesta */
+const voice = document.getElementById("voice");
+const voicePen = voice.getContext("2d");
+let voiceEnergy = 0;
+let voiceFrame = 0;
+
+function drawVoice(time) {
+  const width = voice.clientWidth;
+  const height = voice.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  voice.width = Math.round(width * scale);
+  voice.height = Math.round(height * scale);
+  voicePen.setTransform(scale, 0, 0, scale, 0, 0);
+  voicePen.fillStyle = barColor === "#ffffff" ? "#1740ff" : barColor;
+  const t = time / 1000;
+  for (let x = 1; x < width; x += 6) {
+    const level = Math.abs(Math.sin(x * 0.05 + t * 6) * Math.sin(x * 0.017 - t * 3));
+    const bar = 3 + voiceEnergy * level * (height - 3);
+    voicePen.fillRect(x, (height - bar) / 2, 3, bar);
+  }
 }
 
-if (reducedMotion) {
-  drawWave(2000);
-  window.addEventListener("resize", function () { drawWave(2000); });
-} else {
-  new IntersectionObserver(function (entries) {
-    waveVisible = entries[0].isIntersecting;
-    if (waveVisible && !waveFrame) waveFrame = requestAnimationFrame(animateWave);
-  }).observe(wave);
-  window.addEventListener("pointermove", function (event) { pointerX = event.clientX; });
+function animateVoice(time) {
+  voiceEnergy = answering ? Math.min(1, voiceEnergy + 0.08) : voiceEnergy * 0.95;
+  if (voiceEnergy < 0.01) voiceEnergy = 0;
+  drawVoice(time);
+  voiceFrame = voiceEnergy ? requestAnimationFrame(animateVoice) : 0;
 }
+window.addEventListener("resize", function () { if (!voiceFrame) drawVoice(0); });
+
+/* Menú en celulares */
+const menuSwitch = document.getElementById("menu_switch");
+function openMenu(open) {
+  document.getElementById("menu").classList.toggle("open", open);
+  menuSwitch.setAttribute("aria-expanded", String(open));
+}
+menuSwitch.addEventListener("click", function () {
+  openMenu(menuSwitch.getAttribute("aria-expanded") !== "true");
+});
+document.getElementById("menu").addEventListener("click", function (event) {
+  if (event.target.closest("a")) openMenu(false);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape" || menuSwitch.getAttribute("aria-expanded") !== "true") return;
+  openMenu(false);
+  menuSwitch.focus();
+});
 
 /* Preferencias del visitante: se guardan en su navegador */
 function savePreference(name, value) {
@@ -175,7 +290,6 @@ function setLanguage(lang) {
   translate("data-en-href", function (e) { return e.getAttribute("href"); }, function (e, url) { e.setAttribute("href", url); });
   document.title = pageTexts[lang].title;
   document.querySelector('meta[name="description"]').content = pageTexts[lang].description;
-  menuLinks.forEach(function (link) { link.dataset.text = link.textContent; });
 
   const other = lang === "es" ? "en" : "es";
   langSwitch.textContent = other.toUpperCase();
@@ -209,8 +323,11 @@ function setTheme(theme) {
     delete document.documentElement.dataset.theme;
   }
   themeSwitch.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#070c1d" : "#0b2a66";
-  if (reducedMotion) drawWave(2000);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#060810" : "#1740ff";
+  barColor = dark ? "#2b68ff" : "#ffffff";
+  barLight = dark ? "#a9c2ff" : "#9db4ff";
+  playName();
+  if (!voiceFrame) drawVoice(0);
 }
 
 themeSwitch.addEventListener("click", function () {
