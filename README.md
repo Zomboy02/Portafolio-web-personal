@@ -34,9 +34,7 @@ Portafolio-web-personal/
     ├── js/
     │   └── script.js
     └── img/
-        ├── profile.jpg
         ├── preview.png
-        ├── waving-hand.png
         └── icons/
 ```
 
@@ -54,10 +52,9 @@ Portafolio-web-personal/
 
 - Basado en un laboratorio de IBM Skills Network, adaptado a mi perfil con apoyo de IA.
 - Logos de tecnologías: [Devicon](https://devicon.dev/).
-- Logos de IBM, AWS y Platzi: [Simple Icons](https://simpleicons.org/).
+- Logos de IBM, AWS, Platzi, WhatsApp y LinkedIn: [Simple Icons](https://simpleicons.org/).
 - Logos de UNIMINUTO y SENA: [Wikimedia Commons](https://commons.wikimedia.org/).
-- Iconos de correo y teléfono: [Icons8](https://icons8.com/).
-- Tipografías: Gabarito e Instrument Sans, de Google Fonts.
+- Tipografía: Archivo, de Google Fonts.
 
 ## Contacto
 
@@ -67,4 +64,5 @@ Portafolio-web-personal/
 ## Idioma y tema
 
 - **Idioma:** el texto en español está en `index.html` y su traducción va en el atributo `data-en` del mismo elemento. Al cambiar uno, cambia también el otro. Las respuestas del chat están en `assets/js/script.js`, en `es` y `en`. Para compartir la página en inglés, agrega `?lang=en` a la dirección.
-- **Tema oscuro:** los colores están en `assets/css/style.css`, en `[data-theme="dark"]`.
+- **Temas:** los colores están al comienzo de `assets/css/style.css`. El oscuro es el inicial; el claro se activa con el botón del encabezado.
+- **Portada:** los hilos que pasan por el agente de IA se dibujan en `assets/js/script.js`, en `threadY` y `drawSignal`.

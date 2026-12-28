@@ -56,7 +56,6 @@ const answers = {
 };
 
 const chatLog = document.getElementById("chat_log");
-let waveEnergy = 0;
 let answering = false;
 
 function addBubble(html, className) {
@@ -73,12 +72,12 @@ document.getElementById("questions").addEventListener("click", function (event) 
   if (!button || answering) return;
 
   answering = true;
-  waveEnergy = 1;
+  if (!reducedMotion && !voiceFrame) voiceFrame = requestAnimationFrame(animateVoice);
   addBubble(button.textContent, "bubble mine");
   const typing = addBubble("<i></i><i></i><i></i><i></i>", "bubble typing");
   typing.setAttribute("aria-hidden", "true");
   // En celulares la conversación queda debajo de las preguntas: se acerca a la vista
-  chatLog.scrollIntoView({ block: "nearest" });
+  chatLog.parentNode.scrollIntoView({ block: "nearest" });
 
   setTimeout(function () {
     typing.remove();
@@ -87,61 +86,198 @@ document.getElementById("questions").addEventListener("click", function (event) 
   }, reducedMotion ? 0 : 900);
 });
 
-/* Onda de voz: reacciona al mouse y a las preguntas del chat */
-const wave = document.getElementById("wave");
-const pen = wave.getContext("2d");
-let pointerX = -1000;
-let waveVisible = false;
-let waveFrame = 0;
+/* Portada: conversaciones enredadas entran a un agente de IA y salen como un sistema ordenado */
+const signal = document.getElementById("signal");
+// Con tantas curvas finas, dibujar por CPU es más fluido en computadores sin gráfica dedicada
+const pen = signal.getContext("2d", { willReadFrequently: true });
+let barColor = "";
+let barLight = "";
+let signalWidth = 0;
+let signalHeight = 0;
+let threads = [];
+let signalStart = 0;
+let signalFrame = 0;
+let signalVisible = false;
+let agentShift = 0;
+let pointerX = 0;
+let pointerForce = 0;
+let pointerInside = false;
 
-function drawWave(time) {
-  const width = wave.clientWidth;
-  const height = wave.clientHeight;
-  const scale = window.devicePixelRatio || 1;
-  if (wave.width !== Math.round(width * scale) || wave.height !== Math.round(height * scale)) {
-    wave.width = Math.round(width * scale);
-    wave.height = Math.round(height * scale);
-  }
+function buildSignal() {
+  const scale = Math.min(1.5, window.devicePixelRatio || 1);
+  signalWidth = signal.clientWidth;
+  signalHeight = signal.clientHeight;
+  signal.width = Math.round(signalWidth * scale);
+  signal.height = Math.round(signalHeight * scale);
   pen.setTransform(scale, 0, 0, scale, 0, 0);
-  pen.clearRect(0, 0, width, height);
-  pen.fillStyle = "#f9fbff";
-  if (document.documentElement.dataset.theme === "dark") {
-    const neon = pen.createLinearGradient(0, 0, width, 0);
-    neon.addColorStop(0, "#22e6ff");
-    neon.addColorStop(0.55, "#4d7dff");
-    neon.addColorStop(1, "#ff4fd8");
-    pen.fillStyle = neon;
-  }
+  const total = signalWidth < 700 ? 20 : 31;
+  threads = Array.from({ length: total }, function (_, index) {
+    // Números fijos por hilo: parecen al azar, pero el dibujo es siempre el mismo
+    const random = function (seed) { const n = Math.sin((index + 1) * seed) * 43758.5453; return n - Math.floor(n); };
+    return {
+      turn: index / total * Math.PI * 2,
+      slot: (index - (total - 1) / 2) / (total - 1),
+      wide: 0.6 + random(12.99) * 0.9,
+      phaseA: random(78.23) * 6.28,
+      phaseB: random(37.72) * 6.28,
+      trip: random(93.98)
+    };
+  });
+}
 
-  const step = 14;
-  const t = time / 1000;
-  for (let x = step / 4; x < width; x += step) {
-    const voice = Math.abs(Math.sin(x * 0.021 + t * 0.9) * Math.sin(x * 0.0057 - t * 0.4) + 0.35 * Math.sin(x * 0.09 + t * 1.7));
-    const near = Math.exp(-Math.pow((x - pointerX) / 90, 2));
-    const level = Math.min(1, 0.1 + voice * (0.5 + waveEnergy * 0.4) + near * 0.4);
-    const bar = level * (height - 6);
+/* Altura de un hilo en x: enredado a la izquierda, esfera en el centro y recto a la derecha */
+function threadY(thread, x, t, center, radius) {
+  const middle = signalHeight / 2;
+  const entry = center - radius;
+  const exit = center + radius;
+  if (x < entry) {
+    const away = Math.min(1, (entry - x) / (signalWidth * 0.3));
+    const open = away * away * (3 - 2 * away);
+    const near = Math.exp(-Math.pow((x - pointerX) / 120, 2)) * pointerForce;
+    const tangle = 0.56 * Math.sin(x * 0.0075 * thread.wide + t * 0.55 + thread.phaseA) + 0.44 * Math.sin(x * 0.017 * thread.wide - t * 0.8 + thread.phaseB);
+    return middle + open * signalHeight * 0.4 * tangle * (1 + near * 0.35);
+  }
+  if (x <= exit) {
+    return middle + Math.cos(thread.turn + t * 0.45) * Math.sqrt(Math.max(0, radius * radius - (x - center) * (x - center)));
+  }
+  const away = Math.min(1, (x - exit) / (signalWidth * 0.14));
+  return middle + away * away * (3 - 2 * away) * thread.slot * signalHeight * 0.72;
+}
+
+function drawSignal(time, still) {
+  const t = still ? 3 : time / 1000;
+  const radius = Math.min(signalHeight * 0.4, signalWidth * 0.19);
+  if (!still) {
+    pointerForce += ((pointerInside ? 1 : 0) - pointerForce) * 0.06;
+    agentShift += ((pointerInside ? (pointerX - signalWidth / 2) * 0.22 : 0) - agentShift) * 0.05;
+  }
+  const center = signalWidth / 2 + agentShift;
+  // Al abrir la página, los hilos avanzan de izquierda a derecha
+  const progress = still ? 1 : Math.min(1, (time - signalStart) / 1700);
+  const reach = signalWidth * (1 - Math.pow(1 - progress, 3));
+  const small = signalWidth < 700;
+
+  pen.clearRect(0, 0, signalWidth, signalHeight);
+  threads.forEach(function (thread) {
+    const depth = (Math.sin(thread.turn + t * 0.45) + 1) / 2;
     pen.beginPath();
-    pen.roundRect(x, height - bar, step / 2, bar + 10, step / 4);
-    pen.fill();
+    for (let x = 0; x <= reach + 7; x += 7) pen.lineTo(x, threadY(thread, x, t, center, radius));
+    pen.globalAlpha = 0.3 + depth * 0.7;
+    pen.lineWidth = 0.9 + depth * 0.7;
+    pen.strokeStyle = barColor;
+    pen.stroke();
+  });
+
+  // Mensajes: entran sueltos y salen en columnas
+  pen.fillStyle = barLight;
+  pen.globalAlpha = 1;
+  const entry = center - radius;
+  const exit = center + radius + signalWidth * 0.14;
+  const gap = small ? 34 : 58;
+  threads.forEach(function (thread, index) {
+    if (index % 2 === 0) {
+      const x = (thread.trip + t * 0.05 * thread.wide) % 1 * entry;
+      if (x < reach) {
+        pen.beginPath();
+        pen.arc(x, threadY(thread, x, t, center, radius), small ? 1.8 : 2.6, 0, 6.3);
+        pen.fill();
+      }
+    }
+    if (index % 5 === 0) {
+      const size = small ? 4 : 6;
+      for (let x = exit + t * 26 % gap; x < Math.min(reach, signalWidth); x += gap) {
+        pen.globalAlpha = Math.min(1, (x - exit) / gap);
+        pen.fillRect(x - size / 2, threadY(thread, x, t, center, radius) - size / 2, size, size);
+      }
+      pen.globalAlpha = 1;
+    }
+  });
+}
+
+function animateSignal(time) {
+  if (!signalStart) signalStart = time;
+  drawSignal(time, false);
+  signalFrame = signalVisible ? requestAnimationFrame(animateSignal) : 0;
+}
+
+function playSignal() {
+  if (!threads.length) buildSignal();
+  if (reducedMotion) {
+    drawSignal(0, true);
+  } else if (signalVisible && !signalFrame) {
+    signalFrame = requestAnimationFrame(animateSignal);
   }
-  waveEnergy *= 0.985;
 }
 
-function animateWave(time) {
-  drawWave(time);
-  waveFrame = waveVisible ? requestAnimationFrame(animateWave) : 0;
+window.addEventListener("resize", function () {
+  if (signal.clientWidth === signalWidth && signal.clientHeight === signalHeight) return;
+  buildSignal();
+  playSignal();
+});
+new IntersectionObserver(function (entries) {
+  signalVisible = entries[0].isIntersecting;
+  playSignal();
+}).observe(signal);
+
+/* El agente se inclina hacia el mouse */
+const cover = document.getElementById("top");
+["pointermove", "pointerdown"].forEach(function (type) {
+  cover.addEventListener(type, function (event) {
+    pointerInside = true;
+    pointerX = event.clientX - signal.getBoundingClientRect().left;
+  });
+});
+["pointerleave", "pointercancel"].forEach(function (type) {
+  cover.addEventListener(type, function () { pointerInside = false; });
+});
+
+/* Voz del chat: se mueve mientras llega la respuesta */
+const voice = document.getElementById("voice");
+const voicePen = voice.getContext("2d");
+let voiceEnergy = 0;
+let voiceFrame = 0;
+
+function drawVoice(time) {
+  const width = voice.clientWidth;
+  const height = voice.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  voice.width = Math.round(width * scale);
+  voice.height = Math.round(height * scale);
+  voicePen.setTransform(scale, 0, 0, scale, 0, 0);
+  voicePen.fillStyle = barColor === "#ffffff" ? "#1740ff" : barColor;
+  const t = time / 1000;
+  for (let x = 1; x < width; x += 6) {
+    const level = Math.abs(Math.sin(x * 0.05 + t * 6) * Math.sin(x * 0.017 - t * 3));
+    const bar = 3 + voiceEnergy * level * (height - 3);
+    voicePen.fillRect(x, (height - bar) / 2, 3, bar);
+  }
 }
 
-if (reducedMotion) {
-  drawWave(2000);
-  window.addEventListener("resize", function () { drawWave(2000); });
-} else {
-  new IntersectionObserver(function (entries) {
-    waveVisible = entries[0].isIntersecting;
-    if (waveVisible && !waveFrame) waveFrame = requestAnimationFrame(animateWave);
-  }).observe(wave);
-  window.addEventListener("pointermove", function (event) { pointerX = event.clientX; });
+function animateVoice(time) {
+  voiceEnergy = answering ? Math.min(1, voiceEnergy + 0.08) : voiceEnergy * 0.95;
+  if (voiceEnergy < 0.01) voiceEnergy = 0;
+  drawVoice(time);
+  voiceFrame = voiceEnergy ? requestAnimationFrame(animateVoice) : 0;
 }
+window.addEventListener("resize", function () { if (!voiceFrame) drawVoice(0); });
+
+/* Menú en celulares */
+const menuSwitch = document.getElementById("menu_switch");
+function openMenu(open) {
+  document.getElementById("menu").classList.toggle("open", open);
+  menuSwitch.setAttribute("aria-expanded", String(open));
+}
+menuSwitch.addEventListener("click", function () {
+  openMenu(menuSwitch.getAttribute("aria-expanded") !== "true");
+});
+document.getElementById("menu").addEventListener("click", function (event) {
+  if (event.target.closest("a")) openMenu(false);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape" || menuSwitch.getAttribute("aria-expanded") !== "true") return;
+  openMenu(false);
+  menuSwitch.focus();
+});
 
 /* Preferencias del visitante: se guardan en su navegador */
 function savePreference(name, value) {
@@ -175,7 +311,6 @@ function setLanguage(lang) {
   translate("data-en-href", function (e) { return e.getAttribute("href"); }, function (e, url) { e.setAttribute("href", url); });
   document.title = pageTexts[lang].title;
   document.querySelector('meta[name="description"]').content = pageTexts[lang].description;
-  menuLinks.forEach(function (link) { link.dataset.text = link.textContent; });
 
   const other = lang === "es" ? "en" : "es";
   langSwitch.textContent = other.toUpperCase();
@@ -209,8 +344,11 @@ function setTheme(theme) {
     delete document.documentElement.dataset.theme;
   }
   themeSwitch.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#070c1d" : "#0b2a66";
-  if (reducedMotion) drawWave(2000);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#060810" : "#1740ff";
+  barColor = dark ? "#2b68ff" : "#ffffff";
+  barLight = "#ffffff";
+  playSignal();
+  if (!voiceFrame) drawVoice(0);
 }
 
 themeSwitch.addEventListener("click", function () {
@@ -219,3 +357,6 @@ themeSwitch.addEventListener("click", function () {
   savePreference("theme", theme);
 });
 setTheme(document.documentElement.dataset.theme || "light");
+
+/* Pie de página: el año cambia solo cada enero */
+document.getElementById("year").textContent = new Date().getFullYear();
