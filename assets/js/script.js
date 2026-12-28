@@ -357,3 +357,6 @@ themeSwitch.addEventListener("click", function () {
   savePreference("theme", theme);
 });
 setTheme(document.documentElement.dataset.theme || "light");
+
+/* Pie de página: el año cambia solo cada enero */
+document.getElementById("year").textContent = new Date().getFullYear();

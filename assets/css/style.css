@@ -773,16 +773,54 @@ footer .footer_title {
   line-height: 0.95;
 }
 
-footer p:last-child {
+.contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 36px;
+  gap: 12px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-footer a {
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
   color: white;
+  font-size: 19px;
   font-weight: 600;
+  text-decoration: none;
   text-underline-offset: 5px;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.contact svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.contact .outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 16px;
 }
 
 footer a:focus-visible {
