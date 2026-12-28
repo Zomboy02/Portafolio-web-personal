@@ -1054,6 +1054,11 @@ footer a {
     margin-left: 0;
   }
 
+  /* Deja libre el espacio de los botones: el teléfono baja de línea si no cabe */
+  .profile_name {
+    max-width: calc(100% - 112px);
+  }
+
   .switches {
     position: absolute;
     top: 18px;
