@@ -16,8 +16,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap"/>
     <meta name="theme-color" content="#060810"/>
-    <!-- El tema oscuro es el inicial; se aplica el claro antes de pintar si el visitante lo eligió -->
-    <script>try { if (localStorage.getItem("theme") === "light") delete document.documentElement.dataset.theme; } catch (e) {}</script>
+    <!-- Antes de pintar: tema elegido por el visitante o, si no eligió, el de su dispositivo -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (theme === "light") delete document.documentElement.dataset.theme;
+      })();
+    </script>
     <link rel="stylesheet" href="./assets/css/style.css"/>
     <script src="./assets/js/script.js" defer></script>
   </head>
