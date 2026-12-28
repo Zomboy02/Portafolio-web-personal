@@ -151,7 +151,7 @@ function readPreference(name) {
   try { return localStorage.getItem(name); } catch (e) { return null; }
 }
 
-/* Idioma: el español está en el HTML y el inglés en los atributos data-en, data-en-label y data-en-alt */
+/* Idioma: el español está en el HTML y el inglés en los atributos data-en, data-en-label, data-en-alt y data-en-href */
 const langSwitch = document.getElementById("lang_switch");
 const pageTexts = {
   es: { title: document.title, description: document.querySelector('meta[name="description"]').content },
@@ -172,6 +172,7 @@ function setLanguage(lang) {
   translate("data-en", function (e) { return e.textContent; }, function (e, text) { e.textContent = text; });
   translate("data-en-label", function (e) { return e.getAttribute("aria-label"); }, function (e, text) { e.setAttribute("aria-label", text); });
   translate("data-en-alt", function (e) { return e.alt; }, function (e, text) { e.alt = text; });
+  translate("data-en-href", function (e) { return e.getAttribute("href"); }, function (e, url) { e.setAttribute("href", url); });
   document.title = pageTexts[lang].title;
   document.querySelector('meta[name="description"]').content = pageTexts[lang].description;
   menuLinks.forEach(function (link) { link.dataset.text = link.textContent; });
