@@ -88,7 +88,8 @@ document.getElementById("questions").addEventListener("click", function (event) 
 
 /* Portada: conversaciones enredadas entran a un agente de IA y salen como un sistema ordenado */
 const signal = document.getElementById("signal");
-const pen = signal.getContext("2d");
+// Con tantas curvas finas, dibujar por CPU es más fluido en computadores sin gráfica dedicada
+const pen = signal.getContext("2d", { willReadFrequently: true });
 let barColor = "";
 let barLight = "";
 let signalWidth = 0;
@@ -103,13 +104,13 @@ let pointerForce = 0;
 let pointerInside = false;
 
 function buildSignal() {
-  const scale = window.devicePixelRatio || 1;
+  const scale = Math.min(1.5, window.devicePixelRatio || 1);
   signalWidth = signal.clientWidth;
   signalHeight = signal.clientHeight;
   signal.width = Math.round(signalWidth * scale);
   signal.height = Math.round(signalHeight * scale);
   pen.setTransform(scale, 0, 0, scale, 0, 0);
-  const total = signalWidth < 700 ? 22 : 36;
+  const total = signalWidth < 700 ? 20 : 31;
   threads = Array.from({ length: total }, function (_, index) {
     // Números fijos por hilo: parecen al azar, pero el dibujo es siempre el mismo
     const random = function (seed) { const n = Math.sin((index + 1) * seed) * 43758.5453; return n - Math.floor(n); };
@@ -160,7 +161,7 @@ function drawSignal(time, still) {
   threads.forEach(function (thread) {
     const depth = (Math.sin(thread.turn + t * 0.45) + 1) / 2;
     pen.beginPath();
-    for (let x = 0; x <= reach; x += 5) pen.lineTo(x, threadY(thread, x, t, center, radius));
+    for (let x = 0; x <= reach + 7; x += 7) pen.lineTo(x, threadY(thread, x, t, center, radius));
     pen.globalAlpha = 0.3 + depth * 0.7;
     pen.lineWidth = 0.9 + depth * 0.7;
     pen.strokeStyle = barColor;
