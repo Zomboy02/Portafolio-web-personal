@@ -10,6 +10,7 @@ Portafolio de **Felipe Ibarra**, Ingeniero de Sistemas. Presenta mi experiencia 
 
 - Portada interactiva: cada pregunta viaja por los hilos, pasa por el agente y sale como respuesta. Las respuestas están preparadas (no usa IA en vivo).
 - Animación que reacciona al mouse y se puede pausar.
+- Ilustraciones animadas para cada habilidad y capturas de los proyectos.
 - Diagrama de una implementación: canales, agente de IA y CRM.
 - Certificaciones con logo y enlace de verificación.
 - Diseño adaptable a computador y celular.
@@ -36,6 +37,7 @@ Portafolio-web-personal/
     └── img/
         ├── preview.png
         ├── icons/
+        ├── projects/
         └── logos/
 ```
 
