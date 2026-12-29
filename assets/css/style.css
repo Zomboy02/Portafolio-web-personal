@@ -545,6 +545,14 @@ h1 {
   color: var(--link);
 }
 
+.project_link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 .project_main {
   grid-column: 1 / -1;
   display: grid;
@@ -852,6 +860,16 @@ footer a:focus-visible {
 
 /* Pantallas medianas y celulares */
 @media (max-width: 1080px) {
+  #home,
+  .topdiv {
+    gap: 16px;
+  }
+
+  .profile_name,
+  .topmenu {
+    white-space: nowrap;
+  }
+
   .intro {
     grid-template-columns: minmax(0, 1fr);
   }
