@@ -38,7 +38,7 @@
           <a class="topmenu" href="#skills" data-en="Skills">Habilidades</a>
           <a class="topmenu" href="#projects" data-en="Projects">Proyectos</a>
           <a class="topmenu" href="#experience" data-en="Experience">Experiencia</a>
-          <a class="topmenu" href="#recommendations" data-en="Recommendations">Recomendaciones</a>
+          <a class="topmenu" href="#education" data-en="Education">Educación</a>
         </div>
         <div class="switches">
           <button class="switch" id="lang_switch" type="button" lang="en" aria-label="View this page in English">EN</button>
@@ -58,6 +58,11 @@
       <section id="top">
         <div class="signal">
           <canvas id="signal" aria-hidden="true"></canvas>
+          <span class="traveler" id="traveler" aria-hidden="true"></span>
+          <button class="switch" id="motion_switch" type="button" aria-label="Pausar animaciones">
+            <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+          </button>
           <ol class="stages">
             <li data-en="Conversations">Conversaciones</li>
             <li data-en="AI agent">Agente de IA</li>
@@ -66,13 +71,27 @@
         </div>
         <div class="intro">
           <h1 data-en="I turn conversations into AI-powered systems.">Convierto conversaciones en sistemas con IA.</h1>
-          <div class="pitch">
-            <p data-en="Systems Engineer and soon-to-be Artificial Intelligence specialist. I implement chat and voice agents connected to the CRM.">Ingeniero de Sistemas y próximamente especialista en Inteligencia Artificial. Implemento agentes de chat y voz conectados al CRM.</p>
-            <div class="actions">
-              <a class="action action_main" href="mailto:afibarra96@gmail.com" data-en="Email me">Escríbeme un correo</a>
-              <a class="action" href="./assets/cv/Andres-Felipe-Ibarra-CV.pdf" download data-en-href="./assets/cv/Andres-Felipe-Ibarra-CV-EN.pdf" data-en="Download CV (PDF)">Descargar CV (PDF)</a>
-              <a class="action" href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener" data-en="View my LinkedIn">Ver mi LinkedIn</a>
+          <p data-en="I'm an AI Engineer at Growtek AI. I implement chat and voice agents connected to the CRM.">Soy Ingeniero de IA en Growtek AI. Implemento agentes de chat y voz conectados al CRM.</p>
+          <!-- Preguntas: las respuestas están en assets/js/script.js -->
+          <div class="ask">
+            <h2 data-en="Ask me">Pregúntame</h2>
+            <div class="questions" id="questions">
+              <button type="button" aria-pressed="false" data-answer="trabajo" data-en="What do you do?">¿A qué te dedicas?</button>
+              <button type="button" aria-pressed="false" data-answer="proceso" data-en="What does an implementation look like?">¿Cómo es una implementación?</button>
+              <button type="button" aria-pressed="false" data-answer="herramientas" data-en="Which platforms do you use?">¿Qué plataformas usas?</button>
+              <button type="button" aria-pressed="false" data-answer="estudio" data-en="What are you studying?">¿Qué estás estudiando?</button>
             </div>
+            <div class="answer" id="answer">
+              <p class="answer_title" id="answer_title" data-en="Pick a question and follow it">Elige una pregunta y sigue su recorrido</p>
+              <p id="answer_text" aria-live="polite" data-en="It goes in as a conversation, passes through the agent and comes out as an answer.">Entra como conversación, pasa por el agente y sale como respuesta.</p>
+              <div class="typing" id="typing" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+              <a id="answer_link" href="#projects" hidden></a>
+            </div>
+            <p class="note" data-en="These are prepared answers based on my CV, not a live AI.">Son respuestas preparadas a partir de mi hoja de vida, no una IA en vivo.</p>
+          </div>
+          <div class="actions">
+            <a class="action action_main" href="mailto:afibarra96@gmail.com" data-en="Email me">Escríbeme un correo</a>
+            <a class="action" href="./assets/cv/Andres-Felipe-Ibarra-CV.pdf" download data-en-href="./assets/cv/Andres-Felipe-Ibarra-CV-EN.pdf" data-en="Download CV (PDF)">Descargar CV (PDF)</a>
           </div>
         </div>
       </section>
@@ -89,30 +108,8 @@
           <li><strong data-en="50+">+50</strong> <span data-en="clients running the Growtek AI platform">clientes con la plataforma de Growtek AI</span></li>
           <li><strong data-en="Almost 5">Casi 5</strong> <span data-en="years in advanced technical support">años en soporte técnico avanzado</span></li>
           <li><strong>5</strong> <span data-en="channels connected to one AI agent">canales conectados a un agente de IA</span></li>
-          <li><strong>10</strong> <span data-en="certifications in AI, software and management">certificaciones en IA, software y gestión</span></li>
+          <li><strong>12</strong> <span data-en="certifications in AI, software and management">certificaciones en IA, software y gestión</span></li>
         </ul>
-      </section>
-
-      <!-- Chat -->
-      <section id="chat">
-        <div class="chat_intro">
-          <h2 data-en="Ask me">Pregúntame</h2>
-          <p data-en="I build agents that hold conversations, so you can get to know me the same way. Pick a question.">Trabajo con agentes que conversan, así que puedes conocerme de la misma forma. Elige una pregunta.</p>
-          <div class="questions" id="questions">
-            <button type="button" data-answer="trabajo" data-en="What do you do?">¿A qué te dedicas?</button>
-            <button type="button" data-answer="proceso" data-en="What does an implementation look like?">¿Cómo es una implementación?</button>
-            <button type="button" data-answer="herramientas" data-en="Which platforms do you use?">¿Qué plataformas usas?</button>
-            <button type="button" data-answer="estudio" data-en="What are you studying?">¿Qué estás estudiando?</button>
-            <button type="button" data-answer="contacto" data-en="How can I contact you?">¿Cómo te contacto?</button>
-          </div>
-          <p class="note" data-en="These are prepared answers based on my CV, not a live AI.">Son respuestas preparadas a partir de mi hoja de vida, no una IA en vivo.</p>
-        </div>
-        <div class="chat_box">
-          <canvas id="voice" aria-hidden="true"></canvas>
-          <div class="chat_log" id="chat_log" role="log" aria-label="Conversación" data-en-label="Conversation" tabindex="0">
-            <div class="bubble" data-en="Hi! What would you like to know about my work?">¡Hola! ¿Qué te gustaría saber de mi trabajo?</div>
-          </div>
-        </div>
       </section>
 
       <!-- Skills -->
@@ -235,6 +232,7 @@
               <li data-en="This site, built with HTML, CSS and JavaScript, with no libraries.">Este sitio, hecho con HTML, CSS y JavaScript, sin librerías.</li>
               <li data-en="It started as an IBM Skills Network lab, which I adapted to my profile.">Partió de un laboratorio de IBM Skills Network y lo adapté a mi perfil.</li>
             </ul>
+            <a class="project_link" href="https://github.com/Zomboy02/Portafolio-web-personal" target="_blank" rel="noopener" data-en="View the code on GitHub">Ver el código en GitHub</a>
           </div>
         </div>
       </section>
@@ -313,6 +311,14 @@
             <li>
               <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
               <div>
+                <h4>Build &amp; Deploy AI Applications with Python &amp; Flask</h4>
+                <p>IBM, Coursera, 2026</p>
+                <a href="https://www.coursera.org/account/accomplishments/verify/RS23AE704HDY" target="_blank" rel="noopener" aria-label="Ver certificado: Build &amp; Deploy AI Applications with Python &amp; Flask" data-en-label="View certificate: Build &amp; Deploy AI Applications with Python &amp; Flask" data-en="View certificate">Ver certificado</a>
+              </div>
+            </li>
+            <li>
+              <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
+              <div>
                 <h4>AI Foundations: How Artificial Intelligence Works</h4>
                 <p>IBM, Coursera, 2026</p>
                 <a href="https://www.coursera.org/account/accomplishments/verify/IA57W61MLOFA" target="_blank" rel="noopener" aria-label="Ver certificado: AI Foundations: How Artificial Intelligence Works" data-en-label="View certificate: AI Foundations: How Artificial Intelligence Works" data-en="View certificate">Ver certificado</a>
@@ -343,62 +349,76 @@
               </div>
             </li>
           </ul>
-          <h3 class="cert_group" data-en="Software development">Desarrollo de software</h3>
-          <ul class="certs">
-            <li>
-              <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
-              <div>
-                <h4>Introduction to Software Engineering</h4>
-                <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/SILOYLI3ZV47" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to Software Engineering" data-en-label="View certificate: Introduction to Software Engineering" data-en="View certificate">Ver certificado</a>
-              </div>
-            </li>
-            <li>
-              <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
-              <div>
-                <h4>Introduction to HTML, CSS, &amp; JavaScript</h4>
-                <p>IBM, Coursera, 2026</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/UUJC7Q5L7DW2" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to HTML, CSS, &amp; JavaScript" data-en-label="View certificate: Introduction to HTML, CSS, &amp; JavaScript" data-en="View certificate">Ver certificado</a>
-              </div>
-            </li>
-            <li>
-              <span class="cert_logo"><img src="./assets/img/logos/platzi.svg" alt="" loading="lazy"/></span>
-              <div>
-                <h4 data-en="Software Engineering Fundamentals">Fundamentos de Ingeniería de Software</h4>
-                <p>Platzi, 2026</p>
-                <a href="https://platzi.com/p/afibarra96/curso/11997-ingenieria/diploma/detalle/" target="_blank" rel="noopener" aria-label="Ver certificado: Fundamentos de Ingeniería de Software" data-en-label="View certificate: Software Engineering Fundamentals" data-en="View certificate">Ver certificado</a>
-              </div>
-            </li>
-          </ul>
-          <h3 class="cert_group" data-en="Management and digital skills">Gestión y competencias digitales</h3>
-          <ul class="certs">
-            <li>
-              <span class="cert_logo"><img src="./assets/img/logos/unipamplona.png" alt="" loading="lazy"/></span>
-              <div>
-                <h4 data-en="Agile Project Management and Emerging Technologies">Gestión de Proyectos Ágiles y Tecnologías Emergentes</h4>
-                <p data-en="Diploma course, Universidad de Pamplona, 2025">Diplomado, Universidad de Pamplona, 2025</p>
-              </div>
-            </li>
-            <li>
-              <span class="cert_logo on_dark"><img src="./assets/img/logos/certiprof.svg" alt="" loading="lazy"/></span>
-              <div>
-                <h4>Scrum Foundation Professional Certificate</h4>
-                <p>CertiProf, 2021</p>
-              </div>
-            </li>
-            <li>
-              <span class="cert_logo"><img src="./assets/img/logos/cun.svg" alt="" loading="lazy"/></span>
-              <div>
-                <h4 data-en="ICT Skills">Competencias TIC</h4>
-                <p data-en="Diploma course, CUN, Colnodo and Google">Diplomado, CUN, Colnodo y Google</p>
-              </div>
-            </li>
-          </ul>
+          <!-- Actualiza el número cuando agregues una certificación -->
+          <details class="more_certs">
+            <summary data-en="7 more certifications in software, management and digital skills">Otras 7 certificaciones en software, gestión y competencias digitales</summary>
+            <div>
+              <h3 class="cert_group" data-en="Software development">Desarrollo de software</h3>
+              <ul class="certs">
+                <li>
+                  <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4>Python for Data Science &amp; AI: Hands-On Development</h4>
+                    <p>IBM, Coursera, 2026</p>
+                    <a href="https://www.coursera.org/account/accomplishments/verify/4RBTBS9I8S57" target="_blank" rel="noopener" aria-label="Ver certificado: Python for Data Science &amp; AI: Hands-On Development" data-en-label="View certificate: Python for Data Science &amp; AI: Hands-On Development" data-en="View certificate">Ver certificado</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4>Introduction to Software Engineering</h4>
+                    <p>IBM, Coursera, 2026</p>
+                    <a href="https://www.coursera.org/account/accomplishments/verify/SILOYLI3ZV47" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to Software Engineering" data-en-label="View certificate: Introduction to Software Engineering" data-en="View certificate">Ver certificado</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="cert_logo"><img src="./assets/img/logos/ibm.svg" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4>Introduction to HTML, CSS, &amp; JavaScript</h4>
+                    <p>IBM, Coursera, 2026</p>
+                    <a href="https://www.coursera.org/account/accomplishments/verify/UUJC7Q5L7DW2" target="_blank" rel="noopener" aria-label="Ver certificado: Introduction to HTML, CSS, &amp; JavaScript" data-en-label="View certificate: Introduction to HTML, CSS, &amp; JavaScript" data-en="View certificate">Ver certificado</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="cert_logo"><img src="./assets/img/logos/platzi.svg" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4 data-en="Software Engineering Fundamentals">Fundamentos de Ingeniería de Software</h4>
+                    <p>Platzi, 2026</p>
+                    <a href="https://platzi.com/p/afibarra96/curso/11997-ingenieria/diploma/detalle/" target="_blank" rel="noopener" aria-label="Ver certificado: Fundamentos de Ingeniería de Software" data-en-label="View certificate: Software Engineering Fundamentals" data-en="View certificate">Ver certificado</a>
+                  </div>
+                </li>
+              </ul>
+              <h3 class="cert_group" data-en="Management and digital skills">Gestión y competencias digitales</h3>
+              <ul class="certs">
+                <li>
+                  <span class="cert_logo"><img src="./assets/img/logos/unipamplona.png" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4 data-en="Agile Project Management and Emerging Technologies">Gestión de Proyectos Ágiles y Tecnologías Emergentes</h4>
+                    <p data-en="Diploma course, Universidad de Pamplona, 2025">Diplomado, Universidad de Pamplona, 2025</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="cert_logo on_dark"><img src="./assets/img/logos/certiprof.svg" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4>Scrum Foundation Professional Certificate</h4>
+                    <p>CertiProf, 2021</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="cert_logo"><img src="./assets/img/logos/cun.svg" alt="" loading="lazy"/></span>
+                  <div>
+                    <h4 data-en="ICT Skills">Competencias TIC</h4>
+                    <p data-en="Diploma course, CUN, Colnodo and Google">Diplomado, CUN, Colnodo y Google</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </details>
         </div>
       </section>
 
-      <!-- Recommendations -->
-      <section id="recommendations">
+      <!-- Recommendations: oculta mientras no haya ninguna. Al agregar la primera, quita "hidden" y suma el enlace al menú -->
+      <section id="recommendations" hidden>
         <h2 data-en="Recommendations">Recomendaciones</h2>
         <p class="note"><span data-en="Have we worked together? You can recommend me on">¿Hemos trabajado juntos? Puedes recomendarme en</span> <a href="https://www.linkedin.com/in/pipeibarra" target="_blank" rel="noopener">LinkedIn</a>.</p>
         <!-- Agrega aquí cada recomendación real: <div class="recommendation"><span>&#8220;</span> Texto&nbsp;<span>&#8221;</span><cite>Nombre, cargo</cite></div> -->
@@ -427,9 +447,15 @@
             linkedin.com/in/pipeibarra
           </a>
         </li>
+        <li>
+          <a href="https://github.com/Zomboy02" target="_blank" rel="noopener" aria-label="GitHub: Zomboy02">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            github.com/Zomboy02
+          </a>
+        </li>
       </ul>
       <!-- El año se actualiza solo en assets/js/script.js -->
-      <p class="copyright"><span>Copyright © <span id="year">2026</span> Felipe Ibarra Dev</span><span>Bucaramanga, Colombia</span></p>
+      <p class="copyright"><span>Copyright © <span id="year">2026</span> Felipe Ibarra</span><span>Bucaramanga, Colombia</span></p>
     </footer>
 
     <div class="iconbutton">
