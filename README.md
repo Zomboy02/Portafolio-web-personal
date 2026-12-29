@@ -8,9 +8,8 @@ Portafolio de **Felipe Ibarra**, Ingeniero de Sistemas. Presenta mi experiencia 
 
 ## Características
 
-- Chat interactivo con respuestas preparadas sobre mi trabajo (no usa IA en vivo).
-- Portada animada que reacciona al mouse.
-- Onda de voz que se mueve mientras el chat responde.
+- Portada interactiva: cada pregunta viaja por los hilos, pasa por el agente y sale como respuesta. Las respuestas están preparadas (no usa IA en vivo).
+- Animación que reacciona al mouse y se puede pausar.
 - Diagrama de una implementación: canales, agente de IA y CRM.
 - Certificaciones con logo y enlace de verificación.
 - Diseño adaptable a computador y celular.
@@ -65,6 +64,6 @@ Portafolio-web-personal/
 
 ## Idioma y tema
 
-- **Idioma:** el texto en español está en `index.html` y su traducción va en el atributo `data-en` del mismo elemento. Al cambiar uno, cambia también el otro. Las respuestas del chat están en `assets/js/script.js`, en `es` y `en`. Para compartir la página en inglés, agrega `?lang=en` a la dirección.
+- **Idioma:** el texto en español está en `index.html` y su traducción va en el atributo `data-en` del mismo elemento. Al cambiar uno, cambia también el otro. Las respuestas de la portada están en `assets/js/script.js`, en `es` y `en`. Para compartir la página en inglés, agrega `?lang=en` a la dirección.
 - **Temas:** los colores están al comienzo de `assets/css/style.css`. La página usa el tema claro u oscuro del dispositivo del visitante; si lo cambia con el botón del encabezado, se recuerda su elección.
 - **Portada:** los hilos que pasan por el agente de IA se dibujan en `assets/js/script.js`, en `threadY` y `drawSignal`.
